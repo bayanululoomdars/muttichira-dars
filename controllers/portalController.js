@@ -671,6 +671,15 @@ exports.addStudentAdmin = async (req, res) => {
   }
 };
 
+async function isProfileEditingEnabled() {
+  try {
+    const setting = await Settings.findOne({ key: 'allowProfileEditing' });
+    return setting ? setting.value !== false : true;
+  } catch (e) {
+    return true;
+  }
+}
+
 exports.updateStudentAdmin = async (req, res) => {
   try {
     const { id } = req.params;
@@ -690,19 +699,9 @@ exports.updateStudentAdmin = async (req, res) => {
     const updates = { ...req.body };
     const isAdminReq = req.headers['x-admin-request'] === 'true' || Boolean(req.session && (req.session.isAdmin || req.session.adminUser));
 
-    // If request comes from student/portal, check if Admin has locked profile editing
-    if (!isAdminReq) {
-      try {
-        const setting = await Settings.findOne({ key: 'allowProfileEditing' });
-        const isAllowed = setting ? setting.value !== false : true;
-        if (!isAllowed) {
-          return res.status(403).json({
-            success: false,
-            message: 'Profile editing is currently turned off by Admin. You can only preview your details. (പ്രൊഫൈൽ എഡിറ്റിംഗ് അഡ്മിൻ താൽക്കാലികമായി ഓഫാക്കിയിരിക്കുന്നു).'
-          });
-        }
-      } catch (e) {}
-    }
+    // When profile editing is turned off by Admin, lock ONLY Personal Details
+    // (Full Name, Admission No, Batch, Date of Birth, Phone, Father's Name)
+    const isPersonalDetailsLocked = !isAdminReq && !(await isProfileEditingEnabled());
 
     // PASSWORD CHANGE SECURITY (Must verify current password before updating password)
     const incomingPass = updates.password !== undefined ? String(updates.password).trim() : '';
@@ -724,23 +723,28 @@ exports.updateStudentAdmin = async (req, res) => {
     delete updates.currentPassword;
     delete updates.oldPassword;
 
-    // Student self-editable core fields: Name, Admission Number, Batch
-    if (updates.name && updates.name.trim()) student.name = updates.name.trim();
-    delete updates.name;
-    if (updates.admissionNo && String(updates.admissionNo).trim()) student.admissionNo = String(updates.admissionNo).trim();
-    delete updates.admissionNo;
-    if (updates.batchNumber && String(updates.batchNumber).trim()) {
-      const cleanedBatch = String(updates.batchNumber).replace(/^batch\s*/i, '').trim();
-      if (cleanedBatch && String(student.batchNumber || '').trim() !== cleanedBatch) {
-        student.batchChangedAt = new Date().toISOString();
+    if (!isPersonalDetailsLocked) {
+      // Student self-editable core fields: Name, Admission Number, Batch, DOB, Phone, Father's Name
+      if (updates.name && updates.name.trim()) student.name = updates.name.trim();
+      if (updates.admissionNo && String(updates.admissionNo).trim()) student.admissionNo = String(updates.admissionNo).trim();
+      if (updates.batchNumber && String(updates.batchNumber).trim()) {
+        const cleanedBatch = String(updates.batchNumber).replace(/^batch\s*/i, '').trim();
+        if (cleanedBatch && String(student.batchNumber || '').trim() !== cleanedBatch) {
+          student.batchChangedAt = new Date().toISOString();
+        }
+        student.batchNumber = cleanedBatch;
       }
-      student.batchNumber = cleanedBatch;
+      if (updates.dob !== undefined) {
+        updates.dob = normalizeDobValue(updates.dob);
+      }
+    } else {
+      delete updates.dob;
+      delete updates.phone;
+      delete updates.fatherName;
     }
+    delete updates.name;
+    delete updates.admissionNo;
     delete updates.batchNumber;
-
-    if (updates.dob !== undefined) {
-      updates.dob = normalizeDobValue(updates.dob);
-    }
 
     if (req.file && req.file.path) {
       updates.photoUrl = req.file.path;
@@ -853,19 +857,9 @@ exports.updateUsthadAdmin = async (req, res) => {
     const updates = { ...req.body };
     const isAdminReq = req.headers['x-admin-request'] === 'true' || Boolean(req.session && (req.session.isAdmin || req.session.adminUser));
 
-    // If request comes from usthad/portal, check if Admin has locked profile editing
-    if (!isAdminReq) {
-      try {
-        const setting = await Settings.findOne({ key: 'allowProfileEditing' });
-        const isAllowed = setting ? setting.value !== false : true;
-        if (!isAllowed) {
-          return res.status(403).json({
-            success: false,
-            message: 'Profile editing is currently turned off by Admin. You can only preview your details. (പ്രൊഫൈൽ എഡിറ്റിംഗ് അഡ്മിൻ താൽക്കാലികമായി ഓഫാക്കിയിരിക്കുന്നു).'
-          });
-        }
-      } catch (e) {}
-    }
+    // When profile editing is turned off by Admin, lock ONLY Personal Details
+    // (Full Name, Usthad ID, Batch, Date of Birth, Phone, Father's Name)
+    const isPersonalDetailsLocked = !isAdminReq && !(await isProfileEditingEnabled());
 
     // PASSWORD CHANGE SECURITY (Must verify current password before updating password)
     const incomingPass = updates.password !== undefined ? String(updates.password).trim() : '';
@@ -887,21 +881,26 @@ exports.updateUsthadAdmin = async (req, res) => {
     delete updates.currentPassword;
     delete updates.oldPassword;
 
-    // Usthad self-editable core fields: Name, Usthad ID, Batch/Designation
-    if (updates.name && updates.name.trim()) usthad.name = updates.name.trim();
+    if (!isPersonalDetailsLocked) {
+      // Usthad self-editable core fields: Name, Usthad ID, Batch, DOB, Phone, Father's Name
+      if (updates.name && updates.name.trim()) usthad.name = updates.name.trim();
+      if (updates.usthadId && String(updates.usthadId).trim()) usthad.usthadId = String(updates.usthadId).trim();
+      else if (updates.admissionNo && String(updates.admissionNo).trim()) usthad.usthadId = String(updates.admissionNo).trim();
+      if (updates.batchNumber && String(updates.batchNumber).trim()) usthad.batchNumber = String(updates.batchNumber).trim();
+      if (updates.dob !== undefined) {
+        updates.dob = normalizeDobValue(updates.dob);
+      }
+    } else {
+      delete updates.dob;
+      delete updates.phone;
+      delete updates.fatherName;
+    }
     delete updates.name;
-    if (updates.usthadId && String(updates.usthadId).trim()) usthad.usthadId = String(updates.usthadId).trim();
-    else if (updates.admissionNo && String(updates.admissionNo).trim()) usthad.usthadId = String(updates.admissionNo).trim();
     delete updates.usthadId;
     delete updates.admissionNo;
-    if (updates.batchNumber && String(updates.batchNumber).trim()) usthad.batchNumber = String(updates.batchNumber).trim();
     delete updates.batchNumber;
     if (updates.designation && String(updates.designation).trim()) usthad.designation = String(updates.designation).trim();
     delete updates.designation;
-
-    if (updates.dob !== undefined) {
-      updates.dob = normalizeDobValue(updates.dob);
-    }
 
     if (req.file && req.file.path) {
       updates.photoUrl = req.file.path;

@@ -5268,51 +5268,46 @@ function downloadIDCard() {
       const label = document.getElementById('epPhotoLabel');
       if (label) label.textContent = 'Choose photo to crop...';
 
-      // ── ADMIN LOCK HANDLING (PREVIEW ONLY vs EDITABLE) ──
+      // ── ADMIN LOCK HANDLING (LOCK PERSONAL DETAILS ONLY) ──
       const lockNotice = document.getElementById('epAdminLockedNotice');
       const saveBtn = document.getElementById('btnSaveEditProfile');
       const modalTitle = document.querySelector('#modalEditProfile .modal-title');
       const formInputs = document.querySelectorAll('#modalEditProfile input, #modalEditProfile select, #modalEditProfile textarea');
       const photoInputs = document.querySelectorAll('#epPhoto, #btnStartCrop, #epPhotoLabel, #btnPasteProfilePhoto');
+      const lockedPersonalIds = new Set(['epName', 'epAdmissionNo', 'epBatch', 'epDob', 'epPhone', 'epFather']);
+
+      // Reset all inputs & buttons to editable first
+      formInputs.forEach(el => {
+        el.disabled = false;
+        el.style.backgroundColor = '';
+        el.style.cursor = '';
+      });
+      photoInputs.forEach(el => {
+        el.disabled = false;
+        el.style.pointerEvents = '';
+        el.style.opacity = '1';
+      });
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.className = 'btn btn-primary px-4 font-weight-bold';
+        saveBtn.innerHTML = '<i class="fa fa-save mr-1"></i> Save Changes / സേവ് ചെയ്യുക';
+      }
 
       if (!isProfileEditingAllowed) {
-        // PREVIEW ONLY MODE: Show notice, disable all inputs, lock save button
+        // Lock ONLY Personal Details: Full Name, Admission No, Batch, Birth Date, Phone, Father's Name
         if (lockNotice) lockNotice.style.display = 'block';
-        if (modalTitle) modalTitle.innerHTML = '<i class="fa fa-id-card-o text-info mr-1"></i> Profile Details (Preview Mode)';
-        formInputs.forEach(el => {
-          el.disabled = true;
-          el.style.backgroundColor = '#f1f5f9';
-          el.style.cursor = 'not-allowed';
+        if (modalTitle) modalTitle.innerHTML = '<i class="fa fa-pencil text-warning mr-1"></i> Edit Profile Details <small class="text-muted font-weight-normal">(Personal Details Locked)</small>';
+        lockedPersonalIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.disabled = true;
+            el.style.backgroundColor = '#f1f5f9';
+            el.style.cursor = 'not-allowed';
+          }
         });
-        photoInputs.forEach(el => {
-          el.disabled = true;
-          el.style.pointerEvents = 'none';
-          el.style.opacity = '0.5';
-        });
-        if (saveBtn) {
-          saveBtn.disabled = true;
-          saveBtn.className = 'btn btn-secondary px-4 font-weight-bold';
-          saveBtn.innerHTML = '<i class="fa fa-lock mr-1"></i> Editing Locked by Admin';
-        }
       } else {
-        // EDITABLE MODE: Enable all inputs, enable save button
         if (lockNotice) lockNotice.style.display = 'none';
         if (modalTitle) modalTitle.innerHTML = '<i class="fa fa-pencil text-warning mr-1"></i> Edit Profile Details';
-        formInputs.forEach(el => {
-          el.disabled = false;
-          el.style.backgroundColor = '';
-          el.style.cursor = '';
-        });
-        photoInputs.forEach(el => {
-          el.disabled = false;
-          el.style.pointerEvents = '';
-          el.style.opacity = '1';
-        });
-        if (saveBtn) {
-          saveBtn.disabled = false;
-          saveBtn.className = 'btn btn-primary px-4 font-weight-bold';
-          saveBtn.innerHTML = '<i class="fa fa-save mr-1"></i> Save Changes / സേവ് ചെയ്യുക';
-        }
       }
 
       $('#modalEditProfile').modal('show');
@@ -5322,11 +5317,6 @@ function downloadIDCard() {
       e.preventDefault();
       const user = currentUserSession;
       if (!user) return;
-
-      if (!isProfileEditingAllowed) {
-        alert('പ്രൊഫൈൽ എഡിറ്റിംഗ് അഡ്മിൻ താൽക്കാലികമായി നിർത്തിവെച്ചിരിക്കുന്നു (Preview Mode). മാറ്റങ്ങൾ വരുത്താൻ സാധിക്കില്ല.');
-        return;
-      }
 
       const isUsthad = (user.role === 'usthad');
       const targetId = user._id || user.admissionNo || user.usthadId;
@@ -5356,17 +5346,19 @@ function downloadIDCard() {
       }
 
       const formData = new FormData();
-      // Section 1: Academic & Personal Details
-      formData.append('name', document.getElementById('epName').value.trim());
-      formData.append('admissionNo', document.getElementById('epAdmissionNo').value.trim());
-      formData.append('batchNumber', document.getElementById('epBatch').value.trim());
-      if (isUsthad) {
-        formData.append('usthadId', document.getElementById('epAdmissionNo').value.trim());
+      // Section 1: Academic & Personal Details (Only send locked fields when admin editing is allowed)
+      if (isProfileEditingAllowed) {
+        formData.append('name', document.getElementById('epName').value.trim());
+        formData.append('admissionNo', document.getElementById('epAdmissionNo').value.trim());
+        formData.append('batchNumber', document.getElementById('epBatch').value.trim());
+        if (isUsthad) {
+          formData.append('usthadId', document.getElementById('epAdmissionNo').value.trim());
+        }
+        formData.append('dob', document.getElementById('epDob').value);
+        formData.append('fatherName', document.getElementById('epFather').value.trim());
+        formData.append('phone', document.getElementById('epPhone').value.trim());
       }
-      formData.append('dob', document.getElementById('epDob').value);
-      formData.append('fatherName', document.getElementById('epFather').value.trim());
       formData.append('motherName', document.getElementById('epMother').value.trim());
-      formData.append('phone', document.getElementById('epPhone').value.trim());
       formData.append('email', document.getElementById('epEmail').value.trim());
       formData.append('bloodGroup', document.getElementById('epBlood').value);
 
@@ -6937,10 +6929,10 @@ function downloadIDCard() {
             <!-- Admin Lock Notice Banner -->
             <div id="epAdminLockedNotice" style="display:none;" class="alert alert-warning border border-warning rounded-3 p-3 mb-4">
               <div class="d-flex align-items-center gap-2 font-weight-bold text-dark mb-1">
-                <i class="fa fa-lock text-warning" style="font-size:18px;"></i> പ്രൊഫൈൽ എഡിറ്റിംഗ് താൽക്കാലികമായി നിർത്തിവെച്ചിരിക്കുന്നു (Preview Only)
+                <i class="fa fa-lock text-warning" style="font-size:18px;"></i> വ്യക്തിഗത വിവരങ്ങൾ (Personal Details) അഡ്മിൻ ലോക്ക് ചെയ്തിരിക്കുന്നു
               </div>
               <div class="small text-muted">
-                അഡ്മിനിസ്ട്രേറ്റർ പ്രൊഫൈൽ എഡിറ്റിംഗ് ഓഫാക്കിയിരിക്കുന്നതിനാൽ വിവരങ്ങൾ കാണാൻ മാത്രമേ സാധിക്കൂ. മാറ്റങ്ങൾ വരുത്താൻ സാധിക്കില്ല.
+                Full Name, Admission No / ID, Batch, Date of Birth, Phone Number, Father's Name എന്നിവ മാറ്റാൻ സാധിക്കില്ല. വിലാസം, വിദ്യാഭ്യാസം, ഇമെയിൽ, പാസ്‌വേഡ്, ഫോട്ടോ തുടങ്ങിയ മറ്റ് വിവരങ്ങൾ എഡിറ്റ് ചെയ്ത് സേവ് ചെയ്യാവുന്നതാണ്.
               </div>
             </div>
 
