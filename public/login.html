@@ -5749,6 +5749,42 @@ function downloadIDCard() {
       if (!user) return;
       const isUsthad = (user.role === 'usthad');
 
+      const frontEl = document.getElementById('landscapeFrontSide');
+      const backEl = document.getElementById('landscapeBackSide');
+      const stuFront = document.getElementById('studentFrontTemplate');
+      const stuBack = document.getElementById('studentBackTemplate');
+      const ustFront = document.getElementById('usthadFrontTemplate');
+      const ustBack = document.getElementById('usthadBackTemplate');
+
+      if (isUsthad) {
+        if (frontEl) frontEl.style.background = '#ffffff';
+        if (backEl) backEl.style.background = '#2e374b';
+        if (stuFront) stuFront.style.display = 'none';
+        if (stuBack) stuBack.style.display = 'none';
+        if (ustFront) ustFront.style.display = 'block';
+        if (ustBack) ustBack.style.display = 'block';
+
+        const uPhoto = document.getElementById('usthadLicPhoto');
+        if (uPhoto) uPhoto.src = user.photoUrl || 'img/new_logo.png';
+        const uName = document.getElementById('usthadLicName');
+        if (uName) uName.textContent = (user.name || '-').toUpperCase();
+        const uDesig = document.getElementById('usthadLicDesig');
+        if (uDesig) uDesig.textContent = user.designation || user.subject || 'Mudarris';
+        const uId = document.getElementById('usthadLicId');
+        if (uId) uId.textContent = String(user.usthadId || user.admissionNo || 'BUD-01').toUpperCase();
+        const uPlace = document.getElementById('usthadLicPlace');
+        if (uPlace) uPlace.textContent = (user.place || 'Muttichira').toUpperCase();
+        const uPhone = document.getElementById('usthadLicPhone');
+        if (uPhone) uPhone.textContent = user.phone || '-';
+      } else {
+        if (frontEl) frontEl.style.background = "url('img/id_card_front_bg.jpg') center/100% 100% no-repeat";
+        if (backEl) backEl.style.background = "url('img/id_card_back_bg.jpg') center/100% 100% no-repeat";
+        if (stuFront) stuFront.style.display = 'block';
+        if (stuBack) stuBack.style.display = 'block';
+        if (ustFront) ustFront.style.display = 'none';
+        if (ustBack) ustBack.style.display = 'none';
+      }
+
       document.getElementById('licPhoto').src = user.photoUrl || 'img/new_logo.png';
       
       const licNameEl = document.getElementById('licName');
@@ -5799,8 +5835,8 @@ function downloadIDCard() {
       if (licPhoneEl) licPhoneEl.textContent = user.phone || '-';
 
       // Dynamic QR Code pointing to this user's pre-password login preview (?STD=101 or ?UST=1)
-      const qrBox = document.getElementById('landscapeQrBox');
-      const qrWrapper = document.getElementById('landscapeQrWrapper');
+      const qrBox = document.getElementById(isUsthad ? 'usthadQrBox' : 'landscapeQrBox');
+      const qrWrapper = document.getElementById(isUsthad ? 'usthadQrWrapper' : 'landscapeQrWrapper');
       if (qrBox) {
         qrBox.innerHTML = '';
         const qrSize = 96;
@@ -5956,14 +5992,16 @@ function downloadIDCard() {
           clone.classList.remove('landscape-back');
           clone.classList.remove('landscape-front');
 
+          const isUsthadCard = Boolean(currentUserSession && currentUserSession.role === 'usthad');
           if (isBack) {
-            clone.style.background = "url('img/id_card_back_bg.jpg') center/100% 100% no-repeat";
+            clone.style.background = isUsthadCard ? '#2e374b' : "url('img/id_card_back_bg.jpg') center/100% 100% no-repeat";
             clone.style.color = '#ffffff';
 
             // Transfer rendered QR canvas/img from source to clone
-            const origCanvas = sourceElem.querySelector('#landscapeQrBox canvas');
-            const origImg = sourceElem.querySelector('#landscapeQrBox img');
-            const cloneQrBox = clone.querySelector('#landscapeQrBox');
+            const qrSelector = isUsthadCard ? '#usthadQrBox' : '#landscapeQrBox';
+            const origCanvas = sourceElem.querySelector(qrSelector + ' canvas');
+            const origImg = sourceElem.querySelector(qrSelector + ' img');
+            const cloneQrBox = clone.querySelector(qrSelector);
             const pdfQrSize = 96;
 
             if (cloneQrBox) {
@@ -5983,7 +6021,7 @@ function downloadIDCard() {
               }
             }
           } else {
-            clone.style.background = "url('img/id_card_front_bg.jpg') center/100% 100% no-repeat";
+            clone.style.background = isUsthadCard ? '#ffffff' : "url('img/id_card_front_bg.jpg') center/100% 100% no-repeat";
             clone.style.color = '#111111';
           }
 
@@ -7460,27 +7498,92 @@ function downloadIDCard() {
               
               <!-- ===== FRONT SIDE ===== -->
               <div class="landscape-front" id="landscapeFrontSide" style="position:relative; background:url('img/id_card_front_bg.jpg') center/100% 100% no-repeat;">
-                <!-- Photo inside the card's photo frame -->
-                <img id="licPhoto" src="img/new_logo.png" style="position:absolute; top:38.5%; left:35.3%; width:29.4%; height:24.3%; border-radius:16px; object-fit:cover;">
+                <!-- Student Front Template -->
+                <div id="studentFrontTemplate" style="position:absolute; inset:0;">
+                  <img id="licPhoto" src="img/new_logo.png" style="position:absolute; top:38.5%; left:35.3%; width:29.4%; height:24.3%; border-radius:16px; object-fit:cover;">
+                  <div id="licName" style="position:absolute; top:66.5%; left:8%; width:84%; text-align:center; font-size:15px; font-weight:800; color:#111111; text-transform:uppercase; letter-spacing:0.3px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                  <div style="position:absolute; top:72.6%; left:47.2%; width:46%; font-size:10.5px; font-weight:600; color:#111111; line-height:15.8px; text-align:left;">
+                    <div id="licId" style="height:15.8px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                    <div id="licFather" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                    <div id="licPlace" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                    <div id="licDob" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                    <div id="licPhone" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                  </div>
+                </div>
 
-                <!-- Name centered below photo -->
-                <div id="licName" style="position:absolute; top:66.5%; left:8%; width:84%; text-align:center; font-size:15px; font-weight:800; color:#111111; text-transform:uppercase; letter-spacing:0.3px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                <!-- Usthad Staff Identity Card Front Template -->
+                <div id="usthadFrontTemplate" style="display:none; position:absolute; inset:0; background:#ffffff; overflow:hidden; font-family:'Inter', sans-serif;">
+                  <!-- Geometric Navy & Grey Curves -->
+                  <svg viewBox="0 0 316 501" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" preserveAspectRatio="none">
+                    <path d="M210,0 L316,0 L316,501 L252,501 C292,380 285,220 210,0 Z" fill="#2e374b"/>
+                    <path d="M180,0 C252,200 268,360 220,501 L256,501 C296,365 288,200 214,0 Z" fill="#e5e7eb"/>
+                    <path d="M0,442 C45,455 75,478 88,501 L0,501 Z" fill="#cbd5e1" opacity="0.55"/>
+                  </svg>
+                  <div style="position:relative; z-index:2; padding:18px 22px 16px; height:100%; display:flex; flex-direction:column;">
+                    <!-- Top Header Logo & Address -->
+                    <div style="text-align:center; width:195px; margin-bottom:14px;">
+                      <img src="img/new_logo.png" alt="Logo" style="width:48px; height:48px; object-fit:contain; margin-bottom:4px;">
+                      <div style="font-size:12.5px; font-weight:800; color:#1e293b; letter-spacing:0.3px;">BAYANUL ULOOM DARS</div>
+                      <div style="font-size:7.8px; font-weight:600; color:#475569; line-height:1.35; margin-top:2px;">MUTTICHIRA, MOONNIYUR PO.<br>MALAPPURAM, KERALA<br>PIN-676311</div>
+                    </div>
 
-                <!-- Dynamic values aligned next to the colons -->
-                <div style="position:absolute; top:72.6%; left:47.2%; width:46%; font-size:10.5px; font-weight:600; color:#111111; line-height:15.8px; text-align:left;">
-                  <div id="licId" style="height:15.8px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
-                  <div id="licFather" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
-                  <div id="licPlace" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
-                  <div id="licDob" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
-                  <div id="licPhone" style="height:15.8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                    <!-- Portrait Photo -->
+                    <div style="width:94px; height:118px; border-radius:14px; background:#cbd5e1; overflow:hidden; margin-left:14px; margin-bottom:14px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                      <img id="usthadLicPhoto" src="img/new_logo.png" alt="Usthad Photo" style="width:100%; height:100%; object-fit:cover; object-position:top center;">
+                    </div>
+
+                    <!-- Name & Designation -->
+                    <div style="padding-left:10px; max-width:225px;">
+                      <div id="usthadLicName" style="font-size:16px; font-weight:800; color:#1e293b; text-transform:uppercase; line-height:1.2;">-</div>
+                      <div id="usthadLicDesig" style="font-size:11.5px; font-weight:500; color:#475569; margin-top:2px; margin-bottom:14px;">Assistant Mudarris</div>
+
+                      <!-- Details Table -->
+                      <div style="font-size:10.5px; color:#1e293b; line-height:1.75;">
+                        <div style="display:flex;"><span style="width:62px; font-weight:700; color:#334155;">ID NO</span><span>:&nbsp;<strong id="usthadLicId">-</strong></span></div>
+                        <div style="display:flex;"><span style="width:62px; font-weight:700; color:#334155;">PLACE</span><span>:&nbsp;<strong id="usthadLicPlace">-</strong></span></div>
+                        <div style="display:flex;"><span style="width:62px; font-weight:700; color:#334155;">MOBILE</span><span>:&nbsp;<strong id="usthadLicPhone">-</strong></span></div>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Label -->
+                    <div style="margin-top:auto; text-align:center; padding-right:34px; font-size:9.5px; font-weight:700; letter-spacing:1.8px; color:#94a3b8;">STAFF IDENTITY CARD</div>
+                  </div>
                 </div>
               </div>
 
               <!-- ===== BACK SIDE ===== -->
               <div class="landscape-back" id="landscapeBackSide" style="position:relative; background:url('img/id_card_back_bg.jpg') center/100% 100% no-repeat;">
-                <!-- Dynamic QR Code inside the white rounded square -->
-                <div id="landscapeQrWrapper" style="position:absolute; top:45.6%; left:33.8%; width:32.4%; height:20.4%; display:flex; align-items:center; justify-content:center; padding:4px; border-radius:12px;">
-                  <div id="landscapeQrBox" style="width:96px; height:96px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px;"></div>
+                <!-- Student Back Template -->
+                <div id="studentBackTemplate" style="position:absolute; inset:0;">
+                  <div id="landscapeQrWrapper" style="position:absolute; top:45.6%; left:33.8%; width:32.4%; height:20.4%; display:flex; align-items:center; justify-content:center; padding:4px; border-radius:12px;">
+                    <div id="landscapeQrBox" style="width:96px; height:96px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px;"></div>
+                  </div>
+                </div>
+
+                <!-- Usthad Staff Identity Card Back Template -->
+                <div id="usthadBackTemplate" style="display:none; position:absolute; inset:0; background:#2e374b; overflow:hidden; color:#ffffff; font-family:'Inter', sans-serif;">
+                  <svg viewBox="0 0 316 501" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" preserveAspectRatio="none">
+                    <path d="M210,0 L316,0 L316,285 C270,190 245,95 210,0 Z" fill="#ffffff"/>
+                    <path d="M0,435 C42,445 78,472 95,501 L0,501 Z" fill="#9ca3af" opacity="0.65"/>
+                  </svg>
+                  <div style="position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;">
+                    <div id="usthadQrWrapper" style="background:#ffffff; padding:8px; border-radius:14px; margin-top:42px; margin-bottom:22px; box-shadow:0 8px 20px rgba(0,0,0,0.25);">
+                      <div id="usthadQrBox" style="width:96px; height:96px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:8px;"></div>
+                    </div>
+
+                    <div style="font-size:13.5px; font-weight:700; color:#ffffff; margin-bottom:2px;">Contact Us</div>
+                    <div style="font-size:14px; font-weight:700; color:#f8fafc; letter-spacing:0.4px; margin-bottom:16px;">+91 9526 919 218</div>
+
+                    <div style="font-size:11.5px; color:#e2e8f0; margin-bottom:22px;">darsbayanululoom@gmail.com</div>
+
+                    <div style="display:flex; align-items:center; gap:10px; font-size:13px; color:#ffffff; margin-bottom:3px;">
+                      <i class="fa fa-facebook"></i>
+                      <i class="fa fa-instagram"></i>
+                      <i class="fa fa-twitter"></i>
+                      <i class="fa fa-youtube-play"></i>
+                    </div>
+                    <div style="font-size:11px; color:#cbd5e1; font-weight:500;">muttichiradars</div>
+                  </div>
                 </div>
               </div>
 
