@@ -1,5 +1,6 @@
 const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
+const storageChatId = (process.env.TELEGRAM_STORAGE_CHAT_ID || process.env.TELEGRAM_DB_CHAT_ID || chatId || '').trim();
 
 /**
  * Uploads a file buffer to the configured Telegram Chat/Channel.
@@ -11,14 +12,15 @@ const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
  * @returns {Promise<string>} - Returns the Telegram file_id
  */
 async function uploadToTelegram(buffer, filename, mimetype) {
-  if (!token || !chatId) {
+  if (!token || !storageChatId) {
     throw new Error('Telegram bot credentials not configured in .env');
   }
 
   // Helper to attempt upload with a specific Telegram API method
   async function sendWith(method, field) {
     const formData = new FormData();
-    formData.append('chat_id', chatId);
+    formData.append('chat_id', storageChatId);
+    formData.append('disable_notification', 'true');
     const blob = new Blob([buffer], { type: mimetype || 'application/octet-stream' });
     formData.append(field, blob, filename || 'file');
 

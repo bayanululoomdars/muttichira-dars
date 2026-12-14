@@ -4,6 +4,45 @@ const crypto = require('crypto');
 
 const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
+const storageChatId = (process.env.TELEGRAM_STORAGE_CHAT_ID || process.env.TELEGRAM_DB_CHAT_ID || chatId || '').trim();
+let lastDbMsgId = null;
+
+function getDbEncryptionKey() {
+  const secret = (process.env.DB_ENCRYPTION_KEY || token || 'albayan_default_vault_key').trim();
+  return crypto.createHash('sha256').update(secret).digest();
+}
+
+function encryptDbPayload(obj) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', getDbEncryptionKey(), iv);
+  const plaintext = Buffer.from(JSON.stringify(obj), 'utf8');
+  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return JSON.stringify({
+    v: 1,
+    iv: iv.toString('base64'),
+    tag: tag.toString('base64'),
+    data: encrypted.toString('base64')
+  });
+}
+
+function decryptDbPayload(rawText) {
+  const parsed = JSON.parse(rawText);
+  if (parsed && parsed.v === 1 && parsed.iv && parsed.tag && parsed.data) {
+    const decipher = crypto.createDecipheriv(
+      'aes-256-gcm',
+      getDbEncryptionKey(),
+      Buffer.from(parsed.iv, 'base64')
+    );
+    decipher.setAuthTag(Buffer.from(parsed.tag, 'base64'));
+    const decrypted = Buffer.concat([
+      decipher.update(Buffer.from(parsed.data, 'base64')),
+      decipher.final()
+    ]);
+    return JSON.parse(decrypted.toString('utf8'));
+  }
+  return parsed;
+}
 
 let dbState = {
   Admission: [],
@@ -44,18 +83,19 @@ function saveLocalDb() {
 // Helpers to sync to/from Telegram
 async function uploadDbToTelegram() {
   saveLocalDb();
-  if (!token || !chatId) return;
+  if (!token || !storageChatId) return;
   if ((!dbState.Student || dbState.Student.length === 0) && (!dbState.Usthad || dbState.Usthad.length === 0)) {
     console.warn('⚠️ Skipping Telegram DB upload: Student and Usthad collections are both empty.');
     return;
   }
   try {
-    const buf = Buffer.from(JSON.stringify(dbState, null, 2));
+    const encryptedStr = encryptDbPayload(dbState);
+    const buf = Buffer.from(encryptedStr, 'utf8');
     const formData = new FormData();
-    formData.append('chat_id', chatId);
+    formData.append('chat_id', storageChatId);
     formData.append('disable_notification', 'true');
-    const blob = new Blob([buf], { type: 'application/json' });
-    formData.append('document', blob, 'db.json');
+    const blob = new Blob([buf], { type: 'application/octet-stream' });
+    formData.append('document', blob, 'vault.enc');
 
     const res = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
       method: 'POST',
@@ -67,9 +107,17 @@ async function uploadDbToTelegram() {
       await fetch(`https://api.telegram.org/bot${token}/pinChatMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, message_id: msgId })
+        body: JSON.stringify({ chat_id: storageChatId, message_id: msgId, disable_notification: true })
       });
-      console.log('✅ DB State backed up to Telegram (Pinned Msg ID:', msgId, ')');
+      if (lastDbMsgId && lastDbMsgId !== msgId) {
+        fetch(`https://api.telegram.org/bot${token}/deleteMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: storageChatId, message_id: lastDbMsgId })
+        }).catch(() => {});
+      }
+      lastDbMsgId = msgId;
+      console.log('✅ Encrypted DB backed up to Telegram (Pinned Msg ID:', msgId, ')');
     }
   } catch (err) {
     console.error('Failed to backup DB to Telegram:', err.message);
@@ -100,27 +148,33 @@ async function loadDbFromTelegram() {
   }
 
   // 2. Try fetching latest from Telegram if token available
-  if (token && chatId) {
-    try {
-      console.log('Fetching latest DB from Telegram...');
-      const chatRes = await fetch(`https://api.telegram.org/bot${token}/getChat?chat_id=${chatId}`);
-      const chatData = await chatRes.json();
-      
-      const pinnedMsg = chatData.result?.pinned_message;
-      if (pinnedMsg && pinnedMsg.document) {
-        const fileId = pinnedMsg.document.file_id;
-        const fileRes = await fetch(`https://api.telegram.org/bot${token}/getFile?file_id=${fileId}`);
-        const fileData = await fileRes.json();
-        if (fileData.ok) {
-          const filePath = fileData.result.file_path;
-          const dlRes = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
-          const dbJson = await dlRes.json();
-          Object.assign(dbState, dbJson);
-          console.log('✅ DB State loaded from Telegram.');
+  if (token && storageChatId) {
+    const candidateChats = storageChatId !== chatId && chatId ? [storageChatId, chatId] : [storageChatId];
+    for (const targetChat of candidateChats) {
+      try {
+        console.log('Fetching latest DB from Telegram...');
+        const chatRes = await fetch(`https://api.telegram.org/bot${token}/getChat?chat_id=${targetChat}`);
+        const chatData = await chatRes.json();
+
+        const pinnedMsg = chatData.result?.pinned_message;
+        if (pinnedMsg && pinnedMsg.document) {
+          const fileId = pinnedMsg.document.file_id;
+          const fileRes = await fetch(`https://api.telegram.org/bot${token}/getFile?file_id=${fileId}`);
+          const fileData = await fileRes.json();
+          if (fileData.ok) {
+            const filePath = fileData.result.file_path;
+            const dlRes = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
+            const rawText = await dlRes.text();
+            const dbJson = decryptDbPayload(rawText);
+            Object.assign(dbState, dbJson);
+            if (targetChat === storageChatId) lastDbMsgId = pinnedMsg.message_id;
+            console.log('✅ DB State loaded from Telegram.');
+            break;
+          }
         }
+      } catch (err) {
+        console.error('Failed to load DB from Telegram:', err.message);
       }
-    } catch (err) {
-      console.error('Failed to load DB from Telegram:', err.message);
     }
   }
 
