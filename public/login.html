@@ -5770,10 +5770,10 @@ function downloadIDCard() {
       const qrWrapper = document.getElementById('landscapeQrWrapper');
       if (qrBox) {
         qrBox.innerHTML = '';
-        const qrSize = 122;
+        const qrSize = 96;
         if (qrWrapper) {
-          qrWrapper.style.padding = '8px';
-          qrWrapper.style.borderRadius = '16px';
+          qrWrapper.style.padding = '4px';
+          qrWrapper.style.borderRadius = '12px';
         }
         qrBox.style.width = qrSize + 'px';
         qrBox.style.height = qrSize + 'px';
@@ -5803,51 +5803,41 @@ function downloadIDCard() {
               text: scanTargetUrl,
               width: qrSize,
               height: qrSize,
-              colorDark: "#1e1b4b",
+              colorDark: "#2e1a47",
               colorLight: "#ffffff",
-              correctLevel: QRCode.CorrectLevel.H
+              correctLevel: QRCode.CorrectLevel.L
             });
           } else {
-            qrBox.innerHTML = '<img src="' + defaultMasterImg + '" style="width:' + qrSize + 'px; height:' + qrSize + 'px; object-fit:contain; border-radius:' + (isUsthad ? '6px' : '8px') + ';">';
+            qrBox.innerHTML = '<img src="' + defaultMasterImg + '" style="width:' + qrSize + 'px; height:' + qrSize + 'px; object-fit:contain; border-radius:10px;">';
           }
         }
 
-        // If default master profile, use pristine 1000x1000 HD QR image; otherwise always generate user-specific QR
-        if (isMasterUsthad || isMasterStudent) {
-          qrBox.innerHTML = '<img src="' + defaultMasterImg + '" style="width:' + qrSize + 'px; height:' + qrSize + 'px; object-fit:contain; border-radius:' + (isUsthad ? '6px' : '8px') + ';">';
-        } else if (typeof QRCodeStyling === 'undefined') {
+        if (typeof QRCodeStyling === 'undefined') {
           renderFallbackQr();
         } else {
           try {
             const qrCodeObj = new QRCodeStyling({
-              width: isUsthad ? 240 : 280,
-              height: isUsthad ? 240 : 280,
+              width: 240,
+              height: 240,
               type: "canvas",
               data: scanTargetUrl,
-              image: "img/new_logo.png",
               dotsOptions: {
-                color: "#1e1b4b",
+                color: "#2e1a47",
                 type: "rounded"
               },
               cornersSquareOptions: {
-                color: "#1e1b4b",
+                color: "#2e1a47",
                 type: "extra-rounded"
               },
               cornersDotOptions: {
-                color: "#1e1b4b",
+                color: "#2e1a47",
                 type: "dot"
               },
               backgroundOptions: {
                 color: "#ffffff"
               },
-              imageOptions: {
-                crossOrigin: "anonymous",
-                margin: 4,
-                imageSize: 0.28,
-                hideBackgroundDots: true
-              },
               qrOptions: {
-                errorCorrectionLevel: "H"
+                errorCorrectionLevel: "L"
               }
             });
 
@@ -5941,7 +5931,7 @@ function downloadIDCard() {
             const origCanvas = sourceElem.querySelector('#landscapeQrBox canvas');
             const origImg = sourceElem.querySelector('#landscapeQrBox img');
             const cloneQrBox = clone.querySelector('#landscapeQrBox');
-            const pdfQrSize = 104;
+            const pdfQrSize = 96;
 
             if (cloneQrBox) {
               cloneQrBox.style.width = pdfQrSize + 'px';
@@ -7240,8 +7230,8 @@ function downloadIDCard() {
               <!-- ===== BACK SIDE ===== -->
               <div class="landscape-back" id="landscapeBackSide" style="position:relative; background:url('img/id_card_back_bg.jpg') center/100% 100% no-repeat;">
                 <!-- Dynamic QR Code inside the white rounded square -->
-                <div id="landscapeQrWrapper" style="position:absolute; top:45.6%; left:33.8%; width:32.4%; height:20.4%; display:flex; align-items:center; justify-content:center; padding:0;">
-                  <div id="landscapeQrBox" style="width:104px; height:104px; display:flex; align-items:center; justify-content:center; overflow:hidden;"></div>
+                <div id="landscapeQrWrapper" style="position:absolute; top:45.6%; left:33.8%; width:32.4%; height:20.4%; display:flex; align-items:center; justify-content:center; padding:4px; border-radius:12px;">
+                  <div id="landscapeQrBox" style="width:96px; height:96px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px;"></div>
                 </div>
               </div>
 
