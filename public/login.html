@@ -5753,7 +5753,12 @@ function downloadIDCard() {
 
       document.getElementById('licPlace').textContent = (user.place || 'Muttichira').toUpperCase();
       const licDobEl = document.getElementById('licDob');
-      if (licDobEl) licDobEl.textContent = user.dob || '-';
+      if (licDobEl) {
+        let dobVal = String(user.dob || '-').trim();
+        const isoMatch = dobVal.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (isoMatch) dobVal = `${isoMatch[3]}-${isoMatch[2]}-${isoMatch[1]}`;
+        licDobEl.textContent = dobVal;
+      }
       const licPhoneEl = document.getElementById('licPhone');
       if (licPhoneEl) licPhoneEl.textContent = user.phone || '-';
 
