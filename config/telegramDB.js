@@ -1,8 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-// Disable TLS check for Telegram API in custom networks
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
