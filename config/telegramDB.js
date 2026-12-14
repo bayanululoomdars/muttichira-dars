@@ -240,7 +240,7 @@ async function loadDbFromTelegram() {
     try {
       const localContent = fs.readFileSync(LOCAL_DB_PATH, 'utf8');
       const localJson = JSON.parse(localContent);
-      dbState = { ...dbState, ...localJson };
+      Object.assign(dbState, localJson);
       console.log('✅ Loaded state from local_db.json');
     } catch (e) {
       console.error('Failed to parse local_db.json:', e.message);
@@ -263,7 +263,7 @@ async function loadDbFromTelegram() {
           const filePath = fileData.result.file_path;
           const dlRes = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
           const dbJson = await dlRes.json();
-          dbState = { ...dbState, ...dbJson };
+          Object.assign(dbState, dbJson);
           console.log('✅ DB State loaded from Telegram.');
         }
       }
