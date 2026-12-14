@@ -6325,13 +6325,10 @@ function downloadIDCard() {
           <div style="font-weight:700;font-size:1rem;margin-bottom:4px;">AI Passport Photo (35×45mm)</div>
           <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin-bottom:12px;">Drag to move (±5mm) • Use + / - to zoom</div>
           <canvas id="ftCanvas" width="350" height="450" style="width:210px;height:270px;border-radius:10px;border:2px solid #38bdf8;cursor:grab;touch-action:none;background:linear-gradient(135deg,#061121,#1e3a5f);"></canvas>
-          <div style="display:flex;justify-content:center;gap:6px;margin:12px 0;">
+          <div style="display:flex;justify-content:center;gap:6px;margin:12px 0 14px;">
             <button type="button" id="ftZoomOut" class="btn btn-sm btn-outline-light" style="min-width:40px;"><i class="fa fa-search-minus"></i> -</button>
             <button type="button" id="ftReset" class="btn btn-sm btn-outline-info">Reset AI</button>
             <button type="button" id="ftZoomIn" class="btn btn-sm btn-outline-light" style="min-width:40px;"><i class="fa fa-search-plus"></i> +</button>
-          </div>
-          <div style="margin-bottom:12px;">
-            <button type="button" id="ftToggleBg" class="btn btn-sm btn-success w-100" style="border-radius:8px;font-weight:600;"><i class="fa fa-magic mr-1"></i> AI Remove BG: ON</button>
           </div>
           <div style="display:flex;gap:8px;">
             <button type="button" id="ftCancel" class="btn btn-sm btn-outline-secondary flex-grow-1">Cancel</button>
@@ -6373,13 +6370,6 @@ function downloadIDCard() {
       document.getElementById('ftZoomIn').onclick = () => zoom(0.88);
       document.getElementById('ftReset').onclick = () => { cx = initX; cy = initY; cw = initW; ch = initH; render(); };
       document.getElementById('ftCancel').onclick = () => overlay.remove();
-
-      const bgBtn = document.getElementById('ftToggleBg');
-      bgBtn.onclick = () => {
-        bgRemoveEnabled = !bgRemoveEnabled;
-        bgBtn.className = bgRemoveEnabled ? 'btn btn-sm btn-success w-100' : 'btn btn-sm btn-outline-light w-100';
-        bgBtn.innerHTML = bgRemoveEnabled ? '<i class="fa fa-magic mr-1"></i> AI Remove BG: ON' : '<i class="fa fa-magic mr-1"></i> AI Remove BG: OFF';
-      };
 
       let dragging = false, lastX = 0, lastY = 0;
       const startDrag = (x, y) => { dragging = true; lastX = x; lastY = y; canvas.style.cursor = 'grabbing'; };
