@@ -45,6 +45,10 @@ function saveLocalDb() {
 async function uploadDbToTelegram() {
   saveLocalDb();
   if (!token || !chatId) return;
+  if ((!dbState.Student || dbState.Student.length === 0) && (!dbState.Usthad || dbState.Usthad.length === 0)) {
+    console.warn('⚠️ Skipping Telegram DB upload: Student and Usthad collections are both empty.');
+    return;
+  }
   try {
     const buf = Buffer.from(JSON.stringify(dbState, null, 2));
     const formData = new FormData();
