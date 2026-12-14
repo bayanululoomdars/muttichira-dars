@@ -2971,8 +2971,8 @@
 
         let cropW, cropH, cropX, cropY;
         if (faceBox) {
-          // Passport rule: face height ~52% of frame, ~22% headroom above face box
-          cropH = faceBox.height / 0.52;
+          // Cap/Topi-safe passport rule: face height ~44% of frame, ~30% headroom above face box
+          cropH = faceBox.height / 0.44;
           cropW = cropH * passportRatio;
 
           if (cropW > iw) {
@@ -2986,7 +2986,7 @@
 
           const faceCenterX = faceBox.x + faceBox.width / 2;
           cropX = faceCenterX - cropW / 2;
-          cropY = faceBox.y - cropH * 0.22;
+          cropY = faceBox.y - cropH * 0.30;
         } else {
           // Smart upper-center 35:45 portrait fallback
           if (iw / ih > passportRatio) {

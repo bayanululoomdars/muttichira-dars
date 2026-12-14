@@ -6151,12 +6151,13 @@ function downloadIDCard() {
 
           let cropW, cropH, cropX, cropY;
           if (faceBox) {
-            cropH = faceBox.height / 0.52;
+            // Cap/Topi-safe passport rule: face height ~44% of frame, ~30% headroom above face box
+            cropH = faceBox.height / 0.44;
             cropW = cropH * passportRatio;
             if (cropW > iw) { cropW = iw; cropH = cropW / passportRatio; }
             if (cropH > ih) { cropH = ih; cropW = cropH * passportRatio; }
             cropX = (faceBox.x + faceBox.width / 2) - cropW / 2;
-            cropY = faceBox.y - cropH * 0.22;
+            cropY = faceBox.y - cropH * 0.30;
           } else {
             if (iw / ih > passportRatio) {
               cropH = ih;
@@ -6176,25 +6177,110 @@ function downloadIDCard() {
           canvas.width = 350;
           canvas.height = 450;
           const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
 
-          croppedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.92);
-          canvas.toBlob(blob => {
-            croppedPhotoBlob = blob;
-            const thumb = document.getElementById('epPhotoPreviewThumbnail');
-            if (thumb) thumb.src = croppedPhotoBase64;
-            if (label) label.textContent = '✓ Auto Passport Cropped';
-
-            if (isDirectDashboardCrop) {
-              saveDirectCroppedPhoto(croppedPhotoBase64);
-            }
-          }, 'image/jpeg', 0.92);
+          openPassportFineTune(img, cropX, cropY, cropW, cropH, isDirect);
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function openPassportFineTune(img, initX, initY, initW, initH, isDirect) {
+      let existing = document.getElementById('passportFineTuneOverlay');
+      if (existing) existing.remove();
+
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      let cx = initX, cy = initY, cw = initW, ch = initH;
+      const ratio = 35 / 45;
+
+      const overlay = document.createElement('div');
+      overlay.id = 'passportFineTuneOverlay';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(6,17,33,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;';
+      overlay.innerHTML = `
+        <div style="background:#0f172a;border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+          <div style="font-weight:700;font-size:1rem;margin-bottom:4px;">AI Passport Photo (35×45mm)</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);margin-bottom:12px;">Drag to move • Use + / - to zoom</div>
+          <canvas id="ftCanvas" width="350" height="450" style="width:210px;height:270px;border-radius:10px;border:2px solid #38bdf8;cursor:grab;touch-action:none;background:#fff;"></canvas>
+          <div style="display:flex;justify-content:center;gap:8px;margin:14px 0;">
+            <button type="button" id="ftZoomOut" class="btn btn-sm btn-outline-light" style="min-width:44px;"><i class="fa fa-search-minus"></i> -</button>
+            <button type="button" id="ftReset" class="btn btn-sm btn-outline-info">Reset AI</button>
+            <button type="button" id="ftZoomIn" class="btn btn-sm btn-outline-light" style="min-width:44px;"><i class="fa fa-search-plus"></i> +</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="ftCancel" class="btn btn-sm btn-outline-secondary flex-grow-1">Cancel</button>
+            <button type="button" id="ftApply" class="btn btn-sm btn-primary flex-grow-1 font-weight-bold" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);border:none;">Save Photo</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+
+      const canvas = document.getElementById('ftCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function render() {
+        cx = Math.max(0, Math.min(cx, iw - cw));
+        cy = Math.max(0, Math.min(cy, ih - ch));
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 350, 450);
+        ctx.drawImage(img, cx, cy, cw, ch, 0, 0, 350, 450);
+      }
+      render();
+
+      function zoom(factor) {
+        const newW = Math.min(iw, Math.max(120, cw * factor));
+        const newH = newW / ratio;
+        if (newH > ih) return;
+        cx += (cw - newW) / 2;
+        cy += (ch - newH) / 2;
+        cw = newW;
+        ch = newH;
+        render();
+      }
+
+      document.getElementById('ftZoomOut').onclick = () => zoom(1.12);
+      document.getElementById('ftZoomIn').onclick = () => zoom(0.88);
+      document.getElementById('ftReset').onclick = () => { cx = initX; cy = initY; cw = initW; ch = initH; render(); };
+      document.getElementById('ftCancel').onclick = () => overlay.remove();
+
+      let dragging = false, lastX = 0, lastY = 0;
+      const startDrag = (x, y) => { dragging = true; lastX = x; lastY = y; canvas.style.cursor = 'grabbing'; };
+      const moveDrag = (x, y) => {
+        if (!dragging) return;
+        const scale = cw / 210;
+        cx -= (x - lastX) * scale;
+        cy -= (y - lastY) * scale;
+        lastX = x; lastY = y;
+        render();
+      };
+      const endDrag = () => { dragging = false; canvas.style.cursor = 'grab'; };
+
+      canvas.onmousedown = e => startDrag(e.clientX, e.clientY);
+      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+      canvas.ontouchstart = e => { if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY); };
+      canvas.ontouchmove = e => { if (e.touches[0]) { e.preventDefault(); moveDrag(e.touches[0].clientX, e.touches[0].clientY); } };
+      canvas.ontouchend = endDrag;
+
+      document.getElementById('ftApply').onclick = () => {
+        croppedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.92);
+        canvas.toBlob(blob => {
+          croppedPhotoBlob = blob;
+          const thumb = document.getElementById('epPhotoPreviewThumbnail');
+          if (thumb) thumb.src = croppedPhotoBase64;
+          const label = document.getElementById('epPhotoLabel');
+          if (label) label.textContent = '✓ Auto Passport Cropped';
+          if (isDirect) saveDirectCroppedPhoto(croppedPhotoBase64);
+          overlay.remove();
+        }, 'image/jpeg', 0.92);
+      };
     }
 
     function rotateCropper(degree) {
