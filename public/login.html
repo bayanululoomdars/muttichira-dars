@@ -1096,6 +1096,7 @@
 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.min.js" defer></script>
 
   <style>
     .modal-backdrop { z-index: 1050 !important; }
@@ -6107,34 +6108,91 @@ function downloadIDCard() {
       }
     }
 
+    let portalFaceApiLoaded = false;
+
+    async function detectPortalFaceBox(imgEl) {
+      if ('FaceDetector' in window) {
+        try {
+          const detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
+          const faces = await detector.detect(imgEl);
+          if (faces && faces.length > 0) return faces[0].boundingBox;
+        } catch (e) {}
+      }
+      if (typeof faceapi !== 'undefined') {
+        try {
+          if (!portalFaceApiLoaded) {
+            await faceapi.nets.tinyFaceDetector.loadFromUri('https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model/');
+            portalFaceApiLoaded = true;
+          }
+          const det = await faceapi.detectSingleFace(imgEl, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 }));
+          if (det && det.box) return det.box;
+        } catch (e) {}
+      }
+      return null;
+    }
+
     function initProfileCropper(event, isDirect = false) {
       isDirectDashboardCrop = isDirect;
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
+      const label = document.getElementById('epPhotoLabel');
+      if (label) label.textContent = 'Detecting face & auto-cropping...';
+
       const reader = new FileReader();
       reader.onload = function(e) {
-        const img = document.getElementById('cropperImage');
-        if (img) img.src = e.target.result;
+        const img = new Image();
+        img.onload = async function() {
+          const iw = img.naturalWidth || img.width;
+          const ih = img.naturalHeight || img.height;
+          const passportRatio = 35 / 45; // 35mm x 45mm passport standard
 
-        if (profileCropperInstance) {
-          profileCropperInstance.destroy();
-          profileCropperInstance = null;
-        }
+          const faceBox = await detectPortalFaceBox(img);
 
-        $('#cropperModal').modal('show');
-
-        setTimeout(() => {
-          if (typeof Cropper !== 'undefined' && img) {
-            profileCropperInstance = new Cropper(img, {
-              aspectRatio: 3 / 4, // Portrait 3:4 Academic Passport Size
-              viewMode: 1,
-              autoCropArea: 0.95,
-              responsive: true,
-              background: false
-            });
+          let cropW, cropH, cropX, cropY;
+          if (faceBox) {
+            cropH = faceBox.height / 0.52;
+            cropW = cropH * passportRatio;
+            if (cropW > iw) { cropW = iw; cropH = cropW / passportRatio; }
+            if (cropH > ih) { cropH = ih; cropW = cropH * passportRatio; }
+            cropX = (faceBox.x + faceBox.width / 2) - cropW / 2;
+            cropY = faceBox.y - cropH * 0.22;
+          } else {
+            if (iw / ih > passportRatio) {
+              cropH = ih;
+              cropW = cropH * passportRatio;
+            } else {
+              cropW = iw;
+              cropH = cropW / passportRatio;
+            }
+            cropX = (iw - cropW) / 2;
+            cropY = (ih - cropH) * 0.15;
           }
-        }, 250);
+
+          cropX = Math.max(0, Math.min(cropX, iw - cropW));
+          cropY = Math.max(0, Math.min(cropY, ih - cropH));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 350;
+          canvas.height = 450;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
+
+          croppedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.92);
+          canvas.toBlob(blob => {
+            croppedPhotoBlob = blob;
+            const thumb = document.getElementById('epPhotoPreviewThumbnail');
+            if (thumb) thumb.src = croppedPhotoBase64;
+            if (label) label.textContent = '✓ Auto Passport Cropped';
+
+            if (isDirectDashboardCrop) {
+              saveDirectCroppedPhoto(croppedPhotoBase64);
+            }
+          }, 'image/jpeg', 0.92);
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
