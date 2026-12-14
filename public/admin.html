@@ -2915,33 +2915,111 @@
 <!-- ══════════════════════════════════
      JAVASCRIPT
 ══════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.min.js" defer></script>
 <script>
-  let adminCropperInstance = null;
-  let currentCropTarget = 'student';
+  let faceApiModelsLoaded = false;
 
-  function initAdminCropper(event, targetRole) {
-    currentCropTarget = targetRole || (event.target.id && event.target.id.includes('Usthad') ? 'usthad' : 'student');
+  async function detectPrimaryFaceBox(imgEl) {
+    // 1. Try native browser FaceDetector API first (instant)
+    if ('FaceDetector' in window) {
+      try {
+        const detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
+        const faces = await detector.detect(imgEl);
+        if (faces && faces.length > 0) {
+          return faces[0].boundingBox;
+        }
+      } catch (e) { /* fallback to face-api */ }
+    }
+
+    // 2. Fallback to @vladmandic/face-api TinyFaceDetector
+    if (typeof faceapi !== 'undefined') {
+      try {
+        if (!faceApiModelsLoaded) {
+          const modelUrl = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model/';
+          await faceapi.nets.tinyFaceDetector.loadFromUri(modelUrl);
+          faceApiModelsLoaded = true;
+        }
+        const detection = await faceapi.detectSingleFace(
+          imgEl,
+          new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 })
+        );
+        if (detection && detection.box) {
+          return detection.box;
+        }
+      } catch (e) { /* fallback to center-top crop */ }
+    }
+    return null;
+  }
+
+  async function initAdminCropper(event, targetRole) {
+    const role = targetRole || (event.target.id && event.target.id.includes('Usthad') ? 'usthad' : 'student');
     const file = event.target.files && event.target.files[0];
     if (!file) return;
+
+    const previewId = role === 'usthad' ? 'previewUsthadPhoto' : 'previewStudentPhoto';
+    const hiddenId = role === 'usthad' ? 'adminUsthadPhoto' : 'adminStudentPhoto';
+
     const reader = new FileReader();
     reader.onload = function(e) {
-      const img = document.getElementById('cropperImage');
-      if (img) img.src = e.target.result;
-      const modal = document.getElementById('cropperModal');
-      if (modal) modal.classList.add('show');
-      if (adminCropperInstance) {
-        adminCropperInstance.destroy();
-        adminCropperInstance = null;
-      }
-      if (typeof Cropper !== 'undefined' && img) {
-        setTimeout(() => {
-          adminCropperInstance = new Cropper(img, {
-            aspectRatio: 1,
-            viewMode: 1,
-            autoCropArea: 1
-          });
-        }, 100);
-      }
+      const img = new Image();
+      img.onload = async function() {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const passportRatio = 35 / 45; // Indian/ICAO Passport 35mm x 45mm
+
+        const faceBox = await detectPrimaryFaceBox(img);
+
+        let cropW, cropH, cropX, cropY;
+        if (faceBox) {
+          // Passport rule: face height ~52% of frame, ~22% headroom above face box
+          cropH = faceBox.height / 0.52;
+          cropW = cropH * passportRatio;
+
+          if (cropW > iw) {
+            cropW = iw;
+            cropH = cropW / passportRatio;
+          }
+          if (cropH > ih) {
+            cropH = ih;
+            cropW = cropH * passportRatio;
+          }
+
+          const faceCenterX = faceBox.x + faceBox.width / 2;
+          cropX = faceCenterX - cropW / 2;
+          cropY = faceBox.y - cropH * 0.22;
+        } else {
+          // Smart upper-center 35:45 portrait fallback
+          if (iw / ih > passportRatio) {
+            cropH = ih;
+            cropW = cropH * passportRatio;
+          } else {
+            cropW = iw;
+            cropH = cropW / passportRatio;
+          }
+          cropX = (iw - cropW) / 2;
+          cropY = (ih - cropH) * 0.15;
+        }
+
+        // Clamp within image bounds
+        cropX = Math.max(0, Math.min(cropX, iw - cropW));
+        cropY = Math.max(0, Math.min(cropY, ih - cropH));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 350;
+        canvas.height = 450;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
+
+        const base64Image = canvas.toDataURL('image/jpeg', 0.88);
+        const previewEl = document.getElementById(previewId);
+        if (previewEl) previewEl.src = base64Image;
+
+        const hiddenEl = document.getElementById(hiddenId);
+        if (hiddenEl) hiddenEl.value = base64Image;
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
@@ -2949,30 +3027,11 @@
   function closeCropperModal() {
     const modal = document.getElementById('cropperModal');
     if (modal) modal.classList.remove('show');
-    if (adminCropperInstance) {
-      adminCropperInstance.destroy();
-      adminCropperInstance = null;
-    }
   }
 
   function saveCroppedPhotoAdmin() {
-    if (!adminCropperInstance) {
-      closeCropperModal();
-      return;
-    }
-    const canvas = adminCropperInstance.getCroppedCanvas({ width: 400, height: 400 });
-    const base64Image = canvas.toDataURL('image/jpeg', 0.85);
-
-    const previewId = currentCropTarget === 'usthad' ? 'previewUsthadPhoto' : 'previewStudentPhoto';
-    const hiddenId = currentCropTarget === 'usthad' ? 'adminUsthadPhoto' : 'adminStudentPhoto';
-
-    const previewEl = document.getElementById(previewId);
-    if (previewEl) previewEl.src = base64Image;
-
-    const hiddenEl = document.getElementById(hiddenId);
-    if (hiddenEl) hiddenEl.value = base64Image;
-
     closeCropperModal();
+  }
   }
 
   /* 
