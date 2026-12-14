@@ -231,6 +231,7 @@ exports.lookup = async (req, res) => {
             isAlumni: s.isAlumni,
             photoUrl: s.photoUrl || 'img/new_logo.png',
             place: s.place || 'Muttichira',
+            phone: exactOnly ? (s.phone || s.guardianPhone || '') : undefined,
             fatherName: s.fatherName || s.guardianName || ''
           });
         }
