@@ -2246,9 +2246,9 @@
                   <input type="text" id="adminStudentPhone" class="form-control" placeholder="e.g. 9876543210" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Login Password <small class="text-muted">(View Only)</small></label>
+                  <label class="form-label">Login Password <small class="text-muted">(Hex • View Only)</small></label>
                   <div class="input-group">
-                    <input type="text" id="adminStudentPassword" class="form-control" value="1234" readonly style="background:#f1f5f9; cursor:not-allowed;" placeholder="1234">
+                    <input type="text" id="adminStudentPassword" class="form-control" value="31 32 33 34" readonly style="background:#f1f5f9; cursor:not-allowed; font-family:monospace; letter-spacing:1px;" placeholder="31 32 33 34">
                     <div class="input-group-append">
                       <button class="btn btn-outline-secondary" type="button" onclick="toggleAdminStudentPwd()" title="Show/Hide Password" style="border-radius: 0 8px 8px 0; border:1px solid #cbd5e1; background:#f8fafc;">
                         <i id="eyeAdminStudentPwd" class="fa fa-eye"></i>
@@ -3317,7 +3317,8 @@ function renderPortalUsersAdmin() {
     var details = u.role === 'usthad' ? (u.subject || '—') : ('Batch ' + (u.batchNumber || '—'));
     var phoneVal = u.phone || '—';
     var rawPwd = String(u.password || phoneVal);
-    var safePwdEsc = rawPwd.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    var hexPwd = toHexPwd(rawPwd);
+    var safePwdEsc = hexPwd.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     var photoUrl = u.photo || 'img/new_logo.png';
     var myDataCount = Array.isArray(u.myDatas) ? u.myDatas.length : 0;
     var userUid = u._id || idVal;
@@ -3369,7 +3370,7 @@ function renderPortalUsersAdmin() {
               '</div>' +
             '</div>' +
             '<div style="display:flex; flex-direction:column; gap:2px;">' +
-              '<small style="color:var(--text-soft); font-size:10px; text-transform:uppercase; font-weight:700; letter-spacing:0.5px;">Login Password</small>' +
+              '<small style="color:var(--text-soft); font-size:10px; text-transform:uppercase; font-weight:700; letter-spacing:0.5px;">Login Password (HEX)</small>' +
               '<div style="display:flex; align-items:center; gap:4px;">' +
                 '<span id="portalUserPwd_' + uIdx + '" data-pwd="' + safePwdEsc + '" style="font-family:monospace; font-weight:700; letter-spacing:1.5px; color:#4ade80; background:rgba(0,0,0,0.3); padding:3px 8px; border-radius:4px;">••••••••</span>' +
                 '<button type="button" class="btn btn-outline-info btn-sm p-1 ml-1" style="font-size:11px; line-height:1; border-radius:4px;" title="View / Hide Password" onclick="togglePortalTablePwd(' + uIdx + ')">' +
@@ -3411,6 +3412,13 @@ function togglePortalUserDetails(idx) {
     if (btn) btn.style.borderColor = 'var(--border-soft)';
     if (chev) chev.style.transform = 'rotate(0deg)';
   }
+}
+
+function toHexPwd(str) {
+  if (!str) return '';
+  return Array.from(new TextEncoder().encode(String(str)))
+    .map(b => b.toString(16).padStart(2, '0').toUpperCase())
+    .join(' ');
 }
 
 // Password toggle & copy helpers for Management Portal table and modals
@@ -3750,7 +3758,7 @@ function editUserAdmin(id, role) {
       safeSetVal('adminStudentName', user.name);
       safeSetVal('adminStudentFather', user.fatherName || '');
       safeSetVal('adminStudentPhone', user.phone);
-      safeSetVal('adminStudentPassword', user.password);
+      safeSetVal('adminStudentPassword', toHexPwd(user.password || '1234'));
       safeSetVal('adminStudentAdmNo', user.admissionNo);
       safeSetVal('adminStudentStatus', user.status || 'Current Student');
       
@@ -3834,7 +3842,9 @@ function submitAddStudentAdmin(e) {
   fd.append('name', safeGetValue('adminStudentName'));
   fd.append('fatherName', safeGetValue('adminStudentFather'));
   fd.append('phone', safeGetValue('adminStudentPhone'));
-  fd.append('password', safeGetValue('adminStudentPassword'));
+  if (!editingUserId) {
+    fd.append('password', '1234');
+  }
   fd.append('admissionNo', safeGetValue('adminStudentAdmNo'));
   fd.append('status', safeGetValue('adminStudentStatus') || 'Current Student');
   fd.append('batchNumber', cleanBatch);
