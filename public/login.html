@@ -261,18 +261,39 @@
     }
 
     @media (max-width: 768px) {
+      .portal-hero {
+        padding: 18px 8px !important;
+        min-height: auto !important;
+      }
+      .portal-card-container,
+      #mainLayoutCol {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+      }
       #loginCard {
         flex-direction: column !important;
         min-height: auto !important;
+        padding: 14px 10px !important;
+        gap: 14px !important;
+        border-radius: 20px !important;
       }
       .eth-left-panel {
         flex: none !important;
-        padding: 28px 24px 20px !important;
+        padding: 10px 8px 4px !important;
         border-right: none !important;
         border-bottom: 1px solid rgba(255,255,255,0.12);
       }
+      .eth-inst-name {
+        font-size: 1.35rem !important;
+        margin-bottom: 10px !important;
+      }
+      .eth-detail-item {
+        font-size: 0.8rem !important;
+        margin-bottom: 6px !important;
+      }
       .eth-right-panel {
-        padding: 24px !important;
+        padding: 18px 14px !important;
+        border-radius: 16px !important;
       }
     }
 
@@ -1399,17 +1420,20 @@
                 <!-- Live Selectable Search Results Dropdown List -->
                 <div id="liveSearchResultsSelect" style="display: none;" class="mb-3"></div>
 
-                <!-- Live Preview Card (Circular Avatar + White Card Design) -->
-                <div id="livePreviewBox" style="display: none; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.18); background: linear-gradient(135deg, #2e1a47 0%, #5b3388 100%); padding-top: 26px;" class="mb-3">
-                  <div style="background: #ffffff; border-radius: 20px 20px 0 0; padding: 0 18px 16px; text-align: center; position: relative; margin-top: 34px;">
-                    <img id="previewPhoto" src="img/new_logo.png" alt="Avatar" style="width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.18); margin-top: -46px; background: #ffffff;">
+                <!-- Live Preview Card (Option 1 Navy & Gold Borderless) -->
+                <div id="livePreviewBox" style="display: none; border-radius: 20px; overflow: hidden; border: 1.5px solid rgba(212,175,55,0.5); box-shadow: 0 12px 30px rgba(0,0,0,0.28); background: #ffffff;" class="mb-3">
+                  <div style="background: linear-gradient(135deg, #061121 0%, #0f2942 100%); padding: 12px 14px 54px; text-align: center;">
+                    <span style="font-size: 0.65rem; letter-spacing: 0.9px; text-transform: uppercase; color: #d4af37; font-weight: 700;">Bayanul Uloom Dars</span>
+                  </div>
+                  <div style="padding: 0 16px 16px; text-align: center; position: relative;">
+                    <img id="previewPhoto" src="img/new_logo.png" alt="Avatar" style="width: 112px; height: 138px; border-radius: 14px; object-fit: cover; object-position: top center; border: none; background: transparent; filter: drop-shadow(0 8px 16px rgba(6,17,33,0.26)); margin: -52px auto 8px; display: block;">
 
-                    <div class="mt-2 mb-1">
-                      <span id="previewRoleLabel" style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:#5b3388;">STUDENT</span>
+                    <div class="mb-1">
+                      <span id="previewRoleLabel" style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:#92400e; background:#fef3c7; padding:2px 9px; border-radius:999px;">STUDENT</span>
                       <span id="previewStatusBadge" class="badge badge-pill badge-success ml-1" style="font-size:10px; padding:3px 8px;">Current Student</span>
                     </div>
 
-                    <h4 id="previewName" class="font-weight-bold mb-2 text-dark" style="font-size:1.18rem; line-height:1.25; text-transform:uppercase;">-</h4>
+                    <h4 id="previewName" class="font-weight-bold mb-2 text-dark" style="font-size:1.12rem; line-height:1.25; text-transform:uppercase; word-break:break-word;">-</h4>
 
                     <div class="d-flex flex-column align-items-center gap-1" style="font-size:0.85rem; color:#475569;">
                       <div id="previewSubRow">
@@ -1421,8 +1445,8 @@
                     </div>
 
                     <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
-                      <span class="text-success small font-weight-bold"><i class="fa fa-check-circle"></i> Profile Verified</span>
-                      <button class="btn btn-sm rounded-pill font-weight-bold px-4 py-2 shadow-sm" onclick="proceedToPassword()" style="background:linear-gradient(135deg, #059669, #10b981); color:#fff; border:none;">
+                      <span class="text-success small font-weight-bold"><i class="fa fa-check-circle"></i> Verified</span>
+                      <button class="btn btn-sm rounded-pill font-weight-bold px-3 py-2 shadow-sm" onclick="proceedToPassword()" style="background:linear-gradient(135deg, #059669, #10b981); color:#fff; border:none;">
                         Proceed <i class="fa fa-arrow-right ml-1"></i>
                       </button>
                     </div>
@@ -7484,12 +7508,12 @@ function downloadIDCard() {
   <div class="modal fade" id="modalQrScanPreview" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered" style="max-width: 340px; margin: 1rem auto;">
       <div class="modal-content" style="border-radius: 22px; overflow: hidden; border: 1.5px solid rgba(212,175,55,0.55); box-shadow: 0 20px 45px rgba(0,0,0,0.5); background: #ffffff;">
-        <div style="background: linear-gradient(135deg, #061121 0%, #0f2942 100%); padding: 14px 18px 58px; text-align: center; position: relative;">
+        <div style="background: linear-gradient(135deg, #061121 0%, #0f2942 100%); padding: 16px 18px 82px; text-align: center; position: relative;">
           <button type="button" class="close text-white" data-dismiss="modal" style="position:absolute; right:14px; top:10px; opacity:0.85;">&times;</button>
           <div style="font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #d4af37; font-weight: 700;">Bayanul Uloom Dars • Muttichira</div>
         </div>
         <div style="padding: 0 22px 22px; text-align: center; position: relative;">
-          <img id="qrPopupPhoto" src="img/new_logo.png" alt="Avatar" style="width: 104px; height: 128px; border-radius: 14px; object-fit: cover; object-position: top center; border: none; background: transparent; filter: drop-shadow(0 10px 18px rgba(6,17,33,0.28)); margin: -54px auto 10px; display: block; position: relative; z-index: 2;">
+          <img id="qrPopupPhoto" src="img/new_logo.png" alt="Avatar" style="width: 142px; height: 178px; border-radius: 16px; object-fit: cover; object-position: top center; border: none; background: transparent; filter: drop-shadow(0 12px 22px rgba(6,17,33,0.3)); margin: -76px auto 12px; display: block; position: relative; z-index: 2;">
 
           <div class="mb-1">
             <span id="qrPopupRole" style="display:inline-block; font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; padding:3px 11px; border-radius:999px; background:#fef3c7; color:#92400e;">VERIFIED STUDENT</span>
