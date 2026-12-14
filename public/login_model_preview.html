@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login Model Preview - Muttichira Dars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Section 1: Full-height Login Portal */
+    .portal-hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Blurred Mosque Background */
+    .bg-backdrop {
+      position: absolute;
+      inset: -20px;
+      background-image: url('img/masjid_bg.jpg'), url('img/hero-bg.jpg'), url('img/about-bg.jpg'), linear-gradient(135deg, #1e3a2f 0%, #0f172a 100%);
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) brightness(0.75);
+      z-index: 0;
+    }
+
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.65) 100%);
+      z-index: 1;
+    }
+
+    /* Main Outer Glassmorphic Card */
+    .glass-portal-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 880px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 26px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    /* Left Branding Panel */
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 8px;
+    }
+
+    .islamic-emblem {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+    }
+
+    .bismillah-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.85rem;
+      color: #e8d5a7;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .dars-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 28px;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .feature-list {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.4;
+    }
+
+    .feature-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-top: 2px;
+      opacity: 0.95;
+    }
+
+    .feature-sub {
+      display: block;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Right Inner Glass Form Panel */
+    .right-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Segmented Role Tabs */
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 9px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-tab.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Form Inputs */
+    .input-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .input-box .icon-left {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .glass-input {
+      width: 100%;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 0 42px 0 42px;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    .forgot-link {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .forgot-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Sign In Button */
+    .signin-btn {
+      width: 100%;
+      height: 46px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .signin-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.55);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-note a {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .glass-portal-card {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+        gap: 24px;
+      }
+      .right-panel {
+        padding: 24px 18px;
+      }
+    }
+
+    /* Section 2: Horizontal Count Bar (No boxes) */
+    .count-bar-section {
+      background: linear-gradient(90deg, #061121 0%, #0f2942 50%, #061121 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 22px 24px;
+    }
+
+    .count-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .count-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .count-bar-item i {
+      font-size: 1.5rem;
+      color: #38bdf8;
+    }
+
+    .count-bar-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .count-bar-label {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.75);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Section 3: Alumni & Graduates Directory */
+    .alumni-section {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 80px 24px;
+    }
+
+    .alumni-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .alumni-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .alumni-header h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .alumni-header p {
+      color: #64748b;
+      font-size: 0.98rem;
+    }
+
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .alumni-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .alumni-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .alumni-info h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .alumni-info span {
+      font-size: 0.85rem;
+      color: #64748b;
+      display: block;
+    }
+
+    /* Section 3: Footer */
+    .portal-footer {
+      background: #061121;
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .portal-footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- SECTION 1: LOGIN PORTAL -->
+  <section class="portal-hero-section">
+    <div class="bg-backdrop"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="glass-portal-card">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <!-- Geometric Islamic Star Emblem -->
+      <svg class="islamic-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="22" y="22" width="56" height="56" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+        <rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+        <circle cx="50" cy="50" r="14" stroke="#e8d5a7" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="6" fill="#d4af37"/>
+      </svg>
+
+      <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <h1 class="dars-title">Muttichira Dars</h1>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <i class="fa fa-book feature-icon"></i>
+          <div>Kitab &amp; Academic Tracking</div>
+        </div>
+        <div class="feature-item">
+          <i class="fa fa-calendar-check-o feature-icon"></i>
+          <div>Attendance</div>
+        </div>
+        <div class="feature-item">
+          <i class="fa fa-map-marker feature-icon"></i>
+          <div>
+            Location
+            <span class="feature-sub">Puramannur, Kerala</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="role-tabs">
+        <button type="button" class="role-tab active" onclick="selectTab(this, 'User ID')">Student</button>
+        <button type="button" class="role-tab" onclick="selectTab(this, 'Ustad ID')">Ustad</button>
+        <button type="button" class="role-tab" onclick="selectTab(this, 'Admin ID')">Admin</button>
+      </div>
+
+      <form onsubmit="event.preventDefault();">
+        <div class="input-box">
+          <i class="fa fa-user icon-left"></i>
+          <input type="text" id="previewUserId" class="glass-input" placeholder="User ID">
+        </div>
+
+        <div class="input-box">
+          <i class="fa fa-key icon-left"></i>
+          <input type="password" class="glass-input" placeholder="Password" style="padding-right: 70px;">
+          <a href="#" class="forgot-link">Forgot?</a>
+        </div>
+
+        <button type="submit" class="signin-btn">Sign In</button>
+      </form>
+
+      <div class="footer-note">
+        Don't have an account? <a href="/contact">Contact Admin</a>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- SECTION 2: HORIZONTAL COUNT BAR -->
+  <section class="count-bar-section">
+    <div class="count-bar-inner">
+      <div class="count-bar-item">
+        <i class="fa fa-users"></i>
+        <div>
+          <div class="count-bar-num">120+</div>
+          <div class="count-bar-label">Students</div>
+        </div>
+      </div>
+      <div class="count-bar-item">
+        <i class="fa fa-user-circle"></i>
+        <div>
+          <div class="count-bar-num">8+</div>
+          <div class="count-bar-label">Usthads</div>
+        </div>
+      </div>
+      <div class="count-bar-item">
+        <i class="fa fa-graduation-cap"></i>
+        <div>
+          <div class="count-bar-num">250+</div>
+          <div class="count-bar-label">Alumni &amp; Graduates</div>
+        </div>
+      </div>
+      <div class="count-bar-item">
+        <i class="fa fa-book"></i>
+        <div>
+          <div class="count-bar-num">15+</div>
+          <div class="count-bar-label">Kitabs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ALUMNI & GRADUATES DIRECTORY -->
+  <section class="alumni-section">
+    <div class="alumni-container">
+      <div class="alumni-header">
+        <h2>Alumni &amp; Graduates Directory</h2>
+        <p>Explore graduates and former students of Bayanul Uloom Dars Muttichira</p>
+      </div>
+      <div class="alumni-grid">
+        <div class="alumni-card">
+          <div class="alumni-avatar"><i class="fa fa-graduation-cap"></i></div>
+          <div class="alumni-info">
+            <h4>Sample Graduate 1</h4>
+            <span>Batch 2022 • Puramannur</span>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <div class="alumni-avatar"><i class="fa fa-graduation-cap"></i></div>
+          <div class="alumni-info">
+            <h4>Sample Graduate 2</h4>
+            <span>Batch 2021 • Malappuram</span>
+          </div>
+        </div>
+        <div class="alumni-card">
+          <div class="alumni-avatar"><i class="fa fa-graduation-cap"></i></div>
+          <div class="alumni-info">
+            <h4>Sample Graduate 3</h4>
+            <span>Batch 2020 • Kozhikode</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FOOTER -->
+  <footer class="portal-footer">
+    &copy; 2026 <strong>Bayanul Uloom Dars Muttichira</strong>. All Rights Reserved.
+  </footer>
+
+  <script>
+    function selectTab(btn, placeholder) {
+      document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('previewUserId').placeholder = placeholder;
+    }
+  </script>
+</body>
+</html>

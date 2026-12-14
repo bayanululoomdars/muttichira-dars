@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta charset="utf-8">
+  <title>Login & Portal | Bayanul Uloom Dars | Muttichira</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="AL BAYAN, Bayanul Uloom, Dars, Muttichira, Student Usthad Login, Alumni" name="keywords">
+  <meta content="Student & Usthad Portal - Bayanul Uloom Dars Muttichira" name="description">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Files -->
+  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+  
+  <!-- Main Stylesheet Files -->
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/custom.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #0a4d2e;
+      --primary-dark: #063821;
+      --gold-accent: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-gradient: linear-gradient(135deg, #0a4d2e 0%, #0d6b3f 100%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero Banner */
+    .portal-hero {
+      background: var(--bg-gradient);
+      padding: 100px 20px 65px;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+    }
+
+    .portal-hero p {
+      font-size: 0.98rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main Container floating card */
+    .portal-card-container {
+      margin-top: -35px;
+      margin-bottom: 40px;
+      z-index: 10;
+    }
+
+    .portal-box {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(10, 77, 46, 0.12);
+      border: 1px solid rgba(10, 77, 46, 0.1);
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    /* Role Switcher Pill Popup Tabs */
+    .role-switcher {
+      display: flex;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 50px;
+      margin-bottom: 25px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 11px 20px;
+      border-radius: 50px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .role-btn.active {
+      background: var(--primary-color);
+      color: #ffffff;
+      box-shadow: 0 6px 15px rgba(10, 77, 46, 0.25);
+    }
+
+    /* Input & Preview Card */
+    .input-group-custom {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .form-control-custom {
+      width: 100%;
+      padding: 14px 18px 14px 48px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      outline: none;
+      background: #f8fafc;
+    }
+
+    .form-control-custom:focus {
+      border-color: var(--primary-color);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(10, 77, 46, 0.1);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 1.2rem;
+    }
+
+    /* Preview Profile Card */
+    .preview-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #e6f4ea 100%);
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .preview-avatar {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      background: #ffffff;
+    }
+
+    .preview-info h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin: 0 0 3px 0;
+    }
+
+    .preview-info p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin: 0;
+    }
+
+    .badge-role {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .badge-student { background: #dcfce7; color: #15803d; }
+    .badge-usthad { background: #fef3c7; color: #b45309; }
+    .badge-alumni { background: #e0e7ff; color: #4338ca; }
+
+    /* Counter Statistics Section */
+    .counter-section {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 50px 0;
+      margin-top: 40px;
+    }
+
+    .counter-card-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .counter-card-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      border-color: var(--gold-accent);
+    }
+
+    .counter-card-box i {
+      font-size: 2.2rem;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .counter-card-box .num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+
+    .counter-card-box .label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* Alumni / Biruthadhari Section */
+    .alumni-section {
+      padding: 50px 0;
+    }
+
+    .alumni-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      height: 100%;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .alumni-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .alumni-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-accent);
+    }
+
+    /* Dashboard UI (After Login) */
+    .dashboard-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .dash-header {
+      background: var(--bg-gradient);
+      border-radius: 16px;
+      padding: 24px;
+      color: #ffffff;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .dash-header-user {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .dash-header-user img {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      object-fit: cover;
+    }
+
+    .btn-action-primary {
+      background: linear-gradient(135deg, var(--gold-accent) 0%, #b89320 100%);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-action-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+      color: #ffffff;
+    }
+
+    .card-dashboard-item {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    margin-top: 15px;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.modern-table th, .modern-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+}
+
+.modern-table th {
+    background: var(--bg-card-2);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modern-table td {
+    color: var(--text);
+    font-size: 0.92rem;
+}
+
+.modern-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-accent {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.badge-primary {
+    background: rgba(10, 77, 46, 0.3);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-info {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.modern-table .action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Action Buttons */
+.action-buttons button {
+    border: none;
+    padding: 6px 12px;
+}
+    .badge.student { background: #dcfce7; color: #166534; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .action-buttons button { border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; margin-right: 5px; font-weight: 500; }
+    .view-btn { background: #f1f5f9; color: #475569; }
+    .view-btn:hover { background: #e2e8f0; }
+    .edit-btn { background: #eff6ff; color: #2563eb; }
+    .edit-btn:hover { background: #dbeafe; }
+    .delete-btn { background: #fef2f2; color: #dc2626; }
+    .delete-btn:hover { background: #fee2e2; }
+
+    /* Unified User Modal */
+    .unified-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; }
+    .unified-modal.show { display: flex; }
+    .unified-modal-content { background: var(--bg-card); border: 1px solid var(--border); width: 90%; max-width: 600px; border-radius: 18px; padding: 28px; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto; color: var(--text); }
+    .unified-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-soft); padding-bottom: 15px; }
+    .unified-modal-header h3 { margin: 0; color: var(--accent); font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 700; }
+    .unified-modal-close { background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+    .unified-modal-close:hover { color: var(--danger); }
+    .unified-role-selector { display: flex; gap: 10px; margin-bottom: 20px; }
+    .unified-role-btn { flex: 1; padding: 10px; border: 1.5px solid var(--border-soft); border-radius: 8px; background: var(--bg-input); color: var(--text-soft); font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .unified-role-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+  
+
+    /* MODERN THEME UPGRADE */
+    :root {
+      --primary: #043d21;
+      --primary-light: #0a5c34;
+      --primary-dark: #022413;
+      --accent: #d4af37;
+      --accent-light: #f5d66c;
+      --bg: #09101a;
+      --bg-card: rgba(20, 31, 46, 0.7);
+      --bg-card-2: rgba(30, 45, 65, 0.6);
+      --text: #f0f4f8;
+      --text-soft: #a0aec0;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-soft: rgba(255, 255, 255, 0.04);
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.15);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.4);
+      --radius: 16px;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+    .card, .portal-card, .login-container {
+      background: var(--bg-card) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+      box-shadow: var(--shadow-lg) !important;
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #c29b2b) !important;
+      color: #000 !important;
+      border: none !important;
+      border-radius: 50px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
+      transition: all 0.3s ease !important;
+    }
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4) !important;
+    }
+    input.form-control, select.form-control, textarea.form-control {
+      background: rgba(0, 0, 0, 0.2) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      border-radius: 8px !important;
+    }
+    input.form-control:focus, select.form-control:focus, textarea.form-control:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+    }
+    .nav-pills .nav-link.active {
+      background: rgba(212, 175, 55, 0.15) !important;
+      border: 1px solid var(--accent) !important;
+      color: var(--accent) !important;
+      border-radius: 50px !important;
+    }
+    .nav-pills .nav-link {
+      color: var(--text-soft) !important;
+      border-radius: 50px !important;
+      transition: all 0.3s ease;
+    }
+    .nav-pills .nav-link:hover {
+      background: rgba(255,255,255,0.05) !important;
+    }
+
+  </style>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+  <style>
+    .modal-backdrop { z-index: 1040 !important; }
+    .modal { z-index: 1050 !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Modern Header / Navbar -->
+  <header id="header" class="fixed-top">
+    <div class="navbar-container">
+      <a href="/home" class="navbar-logo">
+        <img src="img/new_logo.png" alt="BAYANUL ULOOM DARS Logo">
+        <div class="logo-text">
+          BAYANUL ULOOM DARS
+          <small>MUTTICHIRA</small>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+        <i class="fa fa-bars"></i>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/admission">Admission</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/login" class="active nav-btn-login"><i class="fa fa-sign-in"></i> Login</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="portal-hero">
+    <div class="container">
+      <h1>Student & Usthad Portal</h1>
+      <p>Welcome to Muttichira Bayanul Uloom Dars Academic Portal. Access grades, notifications, direct messages, and alumni records.</p>
+    </div>
+  </section>
+
+  <!-- Main Container Card (LOGIN / LOOKUP VIEW) -->
+  <div class="container portal-card-container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8 transition-all duration-300" id="mainLayoutCol">
+        
+        <!-- LOGIN CARD -->
+        <div class="portal-box" id="loginCard">
+          
+          <!-- Role Selector Tabs -->
+          <div class="role-switcher">
+            <button class="role-btn active" id="btnRoleStudent" onclick="switchRole('student')">
+              <i class="fa fa-book"></i> Student Login
+            </button>
+            <button class="role-btn" id="btnRoleUsthad" onclick="switchRole('usthad')">
+              <i class="fa fa-users"></i> Usthad Login
+            </button>
+          </div>
+
+          <!-- Instruction Text -->
+          <div class="text-center mb-4">
+            <h3 class="font-weight-bold mb-1" id="loginTitle">Student Portal Access</h3>
+            <p class="text-muted small" id="loginSub">Enter your Admission Number or Phone Number to look up your profile</p>
+          </div>
+
+          <!-- Step 1: Admission No / Identifier Lookup -->
+          <div id="stepLookup">
+            <div class="input-group-custom">
+              <i class="fa fa-search input-icon"></i>
+              <input type="text" id="inputIdentifier" class="form-control-custom" placeholder="Search by Name, Adm No, Usthad ID, Phone..." oninput="handleLiveLookup()">
+            </div>
+
+            <!-- Live Selectable Search Results Dropdown List -->
+            <div id="liveSearchResultsSelect" style="display: none;" class="mb-3"></div>
+
+            <!-- Live Preview Card (Single Selected Item) -->
+            <div id="livePreviewBox" style="display: none;" class="preview-card">
+              <img id="previewPhoto" src="img/new_logo.png" alt="Avatar" class="preview-avatar">
+              <div class="preview-info flex-grow-1">
+                <h4 id="previewName">Loading...</h4>
+                <p id="previewSub">Admission No: -</p>
+                <span id="previewRoleBadge" class="badge-role badge-student">Student</span>
+              </div>
+              <button class="btn btn-sm btn-success rounded-pill font-weight-bold" onclick="proceedToPassword()">
+                Open <i class="fa fa-lock"></i>
+              </button>
+            </div>
+
+            <button class="btn btn-block btn-success py-3 rounded-pill font-weight-bold" id="btnCheckProfile" onclick="handleManualLookup()">
+              <i class="fa fa-search"></i> Search
+            </button>
+          </div>
+
+          <!-- Step 2: Password Prompt -->
+          <div id="stepPassword" style="display: none;">
+            
+            <!-- Selected User Banner -->
+            <div class="preview-card mb-3">
+              <img id="selectedPhoto" src="img/new_logo.png" alt="Avatar" class="preview-avatar">
+              <div class="preview-info">
+                <h4 id="selectedName">User Name</h4>
+                <p id="selectedSub">ID: ADM101</p>
+                <small class="text-success font-weight-bold"><i class="fa fa-check-circle"></i> Profile Verified</small>
+              </div>
+            </div>
+
+            <div class="input-group-custom">
+              <i class="fa fa-lock input-icon"></i>
+              <input type="password" id="inputPassword" class="form-control-custom" placeholder="Enter Login Password" onkeypress="if(event.key==='Enter') submitLogin()">
+              <button type="button" class="btn text-muted" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%);" onclick="togglePasswordVis()">
+                <i class="fa fa-eye" id="passEyeIcon"></i>
+              </button>
+            </div>
+            
+            <p class="text-muted small mb-3">
+              <i class="fa fa-shield text-success"></i> Secure Login: Enter your personal account password.
+            </p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-light rounded-pill px-4" onclick="backToLookup()">
+                <i class="fa fa-arrow-left"></i> Back
+              </button>
+              <button class="btn btn-success flex-grow-1 rounded-pill font-weight-bold py-2.5" id="btnLoginSubmit" onclick="submitLogin()">
+                <i class="fa fa-sign-in"></i> Log In to Dashboard
+              </button>
+            </div>
+          </div>
+
+          <!-- Alert Output -->
+          <div id="loginAlert" class="mt-3"></div>
+
+        </div>
+
+        <!-- DASHBOARD CONTAINER (REPLACES LOGIN AFTER SUCCESSFUL AUTH) -->
+        <div class="portal-box dashboard-panel" id="dashboardCard">
+          
+          <!-- Dashboard Top Header -->
+          <div class="dash-header">
+            <div class="dash-header-user" style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+              <img id="dashUserPhoto" src="img/new_logo.png" alt="User Photo">
+              <div style="flex:1;">
+                <h3 class="m-0 font-weight-bold" id="dashUserName">User Name</h3>
+                <p class="m-0 text-white-50 small" id="dashUserRole">Student | Dars 3rd Year</p>
+                <span class="badge badge-warning font-weight-bold" id="dashUserStatus">Current Student</span>
+                <br>
+                <button id="btnDownloadID" class="btn btn-sm btn-light rounded-pill mt-2" style="display:none; font-weight:bold; color:var(--primary);" onclick="downloadIDCard()"><i class="fa fa-id-card"></i> Download ID Card</button>
+              </div>
+              <div id="dashQRCode" style="background:#fff; padding:5px; border-radius:8px; display:none;"></div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-light rounded-pill" onclick="openChangePasswordModal()">
+                <i class="fa fa-key"></i> Change Password
+              </button>
+              <button class="btn btn-sm btn-danger rounded-pill" onclick="handleLogout()">
+                <i class="fa fa-sign-out"></i> Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- STUDENT DASHBOARD CONTENT -->
+          
+<div id="studentDashContent" style="display: none; width:100%;">
+  <div class="row">
+    <!-- LEFT PANEL: ID CARD -->
+    <div class="col-lg-3 mb-4">
+      <div class="card shadow-sm border-0 rounded-4" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body text-center p-3">
+          <div id="studentIdCard" style="border:2px solid var(--accent); border-radius:10px; padding:15px; background: #fff; position:relative; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+            <img src="img/new_logo.png" style="width:40px; margin-bottom:5px;">
+            <h6 style="color:var(--accent); font-weight:800; font-size:11px; margin-bottom:10px;">BAYANUL ULOOM DARS<br>MUTTICHIRA</h6>
+            <img id="sIdPhoto" src="img/new_logo.png" style="width:75px; height:75px; object-fit:cover; border-radius:50%; border:3px solid var(--border-soft); margin-bottom:5px;">
+            <h5 id="sIdName" style="font-weight:700; margin-bottom:3px; color:#1e293b; font-size:15px; line-height:1.2;">Name</h5>
+            <p id="sIdFather" style="font-size:11px; color:#64748b; margin-bottom:5px; font-weight:600;">S/O -</p>
+            <p id="sIdBatch" style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:8px;">Batch</p>
+            <div style="background:var(--bg-card-2); border-radius:6px; padding:6px; margin-top:5px;">
+              <p id="sIdNo" style="font-weight:800; color:var(--accent); margin-bottom:1px; font-size:13px;">Adm No: -</p>
+              <p id="sIdBlood" style="font-size:11px; color:#dc3545; margin-bottom:1px; font-weight:700;"><i class="fa fa-tint"></i> Blood: -</p>
+              <p id="sIdPhone" style="font-size:10px; color:#475569; margin-bottom:0; font-weight:600;"><i class="fa fa-phone"></i> -</p>
+            </div>
+          </div>
+          <div class="d-flex justify-content-center gap-2 mt-3" style="gap:10px;">
+            <button class="btn btn-outline-info btn-sm font-weight-bold" onclick="viewIdCard('studentIdCard')">
+              <i class="fa fa-eye"></i> View
+            </button>
+            <button class="btn btn-outline-accent btn-sm font-weight-bold" onclick="downloadIdCard('studentIdCard', 'Student_ID')">
+              <i class="fa fa-download"></i> Download
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE PANEL: DETAILED PROFILE EDIT FORM -->
+    <div class="col-lg-5 mb-4">
+      <div class="card shadow-sm border-0 rounded-4 h-100" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body p-4">
+          <h5 class="font-weight-bold mb-3 text-primary"><i class="fa fa-user"></i> My Profile</h5>
+          <p class="small text-muted mb-4">Official records matching your admission profile.</p>
+          <div class="row" id="studentProfileReadonly">
+            <div class="col-md-6 mb-3">
+              <label class="small text-muted mb-0">Full Name</label>
+              <div class="font-weight-bold" id="roName">Loading...</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="small text-muted mb-0">Father's Name</label>
+              <div class="font-weight-bold" id="roFather">Loading...</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="small text-muted mb-0">Phone Number</label>
+              <div class="font-weight-bold" id="roPhone">Loading...</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="small text-muted mb-0">Blood Group</label>
+              <div class="font-weight-bold" id="roBlood">Loading...</div>
+            </div>
+            <div class="col-12 mb-3">
+              <label class="small text-muted mb-0">Full Address</label>
+              <div class="font-weight-bold" id="roAddress">Loading...</div>
+            </div>
+          </div>
+          <hr>
+          <button class="btn btn-warning btn-block font-weight-bold rounded-pill shadow-sm py-2" onclick="openStudentFullProfileModal()">
+            <i class="fa fa-edit"></i> Edit Your Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: EXAMS & MESSAGES -->
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow-sm border-0 rounded-4 h-100" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body p-4 d-flex flex-column">
+          <ul class="nav nav-pills mb-3 border-bottom pb-2" style="gap:10px;">
+            <li class="nav-item">
+              <a class="nav-link active font-weight-bold px-3 py-1" data-toggle="tab" href="#tabStudentResultsTab">
+                <i class="fa fa-trophy text-warning"></i> Results
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link font-weight-bold px-3 py-1" data-toggle="tab" href="#tabStudentMsgsTab">
+                <i class="fa fa-envelope text-info"></i> Messages
+              </a>
+            </li>
+          </ul>
+          
+          <div class="tab-content flex-grow-1" style="overflow-y:auto; max-height:400px; padding-right:5px;">
+            <div class="tab-pane fade show active" id="tabStudentResultsTab">
+              <div id="studentResultsContainer">
+                <div class="text-center text-muted"><i class="fa fa-spinner fa-spin"></i> Loading results...</div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tabStudentMsgsTab">
+              <button class="btn btn-sm btn-outline-info w-100 mb-3 font-weight-bold" onclick="$('#modalStudentMsg').modal('show')">
+                <i class="fa fa-paper-plane"></i> Send Msg to Usthad
+              </button>
+              <div id="studentNotificationsContainer">
+                <div class="text-center text-muted"><i class="fa fa-spinner fa-spin"></i> Loading messages...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="usthadDashContent" style="display: none; width:100%;">
+  <div class="row">
+    <!-- LEFT PANEL: PROFILE & ID CARD -->
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow-sm border-0 rounded-4" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body text-center p-4">
+          <h5 class="font-weight-bold mb-3 text-primary"><i class="fa fa-id-badge"></i> Usthad ID Card</h5>
+          
+          <div id="usthadIdCard" style="border:2px solid var(--accent); border-radius:10px; padding:15px; background: #fff; max-width:280px; margin:0 auto; position:relative; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+            <img src="img/new_logo.png" style="width:40px; margin-bottom:5px;">
+            <h6 style="color:var(--accent); font-weight:800; font-size:11px; margin-bottom:10px;">BAYANUL ULOOM DARS<br>MUTTICHIRA</h6>
+            <img id="uIdPhoto" src="img/new_logo.png" style="width:75px; height:75px; object-fit:cover; border-radius:50%; border:3px solid var(--border-soft); margin-bottom:5px;">
+            <h5 id="uIdName" style="font-weight:700; margin-bottom:3px; color:#1e293b; font-size:15px; line-height:1.2;">Name</h5>
+            <p id="uIdRole" style="font-size:11px; color:#64748b; margin-bottom:8px; font-weight:600;">Mudarris</p>
+            <div style="background:var(--bg-card-2); border-radius:6px; padding:6px; margin-top:5px;">
+              <p id="uIdNo" style="font-weight:800; color:var(--accent); margin-bottom:1px; font-size:13px;">ID: -</p>
+              <p id="uIdPhone" style="font-size:10px; color:#475569; margin-bottom:0; font-weight:600;"><i class="fa fa-phone"></i> -</p>
+            </div>
+          </div>
+          <div class="d-flex justify-content-center gap-2 mt-3" style="gap:10px;">
+            <button class="btn btn-outline-info btn-sm font-weight-bold" onclick="viewIdCard('usthadIdCard')">
+              <i class="fa fa-eye"></i> View
+            </button>
+            <button class="btn btn-outline-accent btn-sm font-weight-bold" onclick="downloadIdCard('usthadIdCard', 'Usthad_ID')">
+              <i class="fa fa-download"></i> Download
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE PANEL: MESSAGES & ACTIONS -->
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow-sm border-0 rounded-4 h-100" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body p-4">
+          <h5 class="font-weight-bold mb-4 text-info"><i class="fa fa-comments"></i> Communication</h5>
+          
+          <div class="d-grid gap-3" style="display:grid;">
+            <button class="btn btn-info font-weight-bold rounded-pill text-white py-2" onclick="openPostNotificationModal()">
+              <i class="fa fa-bullhorn"></i> Broadcast to All Students
+            </button>
+            <button class="btn btn-primary font-weight-bold rounded-pill text-white py-2" onclick="openUsthadDirectMsgModal()">
+              <i class="fa fa-paper-plane"></i> Message Specific Student
+            </button>
+            <button class="btn btn-secondary font-weight-bold rounded-pill py-2" onclick="openUsthadMessagesModal()">
+              <i class="fa fa-envelope"></i> View Inbox (From Students)
+            </button>
+          </div>
+          
+          <hr class="my-4" style="border-color:var(--border-soft);">
+          <h5 class="font-weight-bold mb-3 text-secondary"><i class="fa fa-users"></i> Students Overview</h5>
+          <div class="d-flex justify-content-between align-items-center p-3 rounded" style="background:var(--bg-card-2); border:1px solid var(--border-soft);">
+            <div class="font-weight-bold text-muted">Total Active Students</div>
+            <div class="h3 mb-0 font-weight-bold text-primary" id="dashTotalStudents">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: EXAM HALL -->
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow-sm border-0 rounded-4 h-100" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body p-4">
+          <h5 class="font-weight-bold mb-4 text-warning"><i class="fa fa-graduation-cap"></i> Exam Hall</h5>
+          
+          <!-- Published Exams -->
+          <h6 class="font-weight-bold text-success mb-2"><i class="fa fa-check-circle"></i> Published Exams</h6>
+          <div id="usthadPublishedExamsList" class="mb-4" style="max-height:180px; overflow-y:auto; padding-right:5px;">
+            <div class="text-muted small">Loading...</div>
+          </div>
+
+          <!-- Pending Exams -->
+          <h6 class="font-weight-bold text-danger mb-2"><i class="fa fa-clock-o"></i> Pending / Upcoming Exams</h6>
+          <div id="usthadPendingExamsList" style="max-height:180px; overflow-y:auto; padding-right:5px;">
+            <div class="text-muted small">Loading...</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARK ENTRY MATRIX (Restored) -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card shadow-sm border-0 rounded-4" style="background:var(--bg-card); color:var(--text);">
+        <div class="card-body p-4">
+          <h5 class="font-weight-bold mb-4 text-primary"><i class="fa fa-edit"></i> Mark Entry Panel</h5>
+          <div class="row mb-3">
+            <div class="col-md-6 mb-2">
+              <label class="small font-weight-bold text-muted">Select Exam</label>
+              <select id="examSelectUsthad" class="form-control" onchange="onUsthadExamChange()" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);">
+                <option value="">Select Exam...</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-2">
+              <label class="small font-weight-bold text-muted">Target Batch</label>
+              <select id="examBatchSelectUsthad" class="form-control" onchange="onUsthadExamChange()" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);">
+                <option value="">Select Batch...</option>
+                <option value="Batch 1">Batch 1</option>
+                <option value="Batch 2">Batch 2</option>
+                <option value="Batch 3">Batch 3</option>
+                <option value="Batch 4">Batch 4</option>
+                <option value="Batch 5">Batch 5</option>
+                <option value="Batch 6">Batch 6</option>
+                <option value="Batch 7">Batch 7</option>
+                <option value="Alumni">Alumni</option>
+              </select>
+            </div>
+          </div>
+          
+          <div id="examSubjectConfigBanner" style="display:none; background:var(--bg-card-2); padding:15px; border-radius:10px; border:1px solid var(--border-soft); margin-bottom:15px;">
+            <strong id="examBannerTitle" style="color:var(--text);">Configured Subjects:</strong>
+            <div id="examBannerBadges" class="mt-2" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          </div>
+
+          <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+            <table class="table table-hover table-bordered table-sm text-center align-middle" style="color:var(--text); border-color:var(--border-soft);">
+              <thead class="bg-primary text-white" style="position: sticky; top: 0; z-index: 10;">
+                <tr id="examMatrixHeaderRow">
+                  <th>Adm No</th>
+                  <th>Student Name</th>
+                  <th>Loading...</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="examMatrixTableBody" style="background:var(--bg-card-2);">
+                <tr><td colspan="10" class="text-center text-muted py-4">Please select Exam and Batch to load student roster.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <button class="btn btn-success font-weight-bold w-100 rounded-pill py-2 mt-3" onclick="submitExamMarksUsthad()">
+            <i class="fa fa-save"></i> Save All Marks
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+    </div>
+  </div>
+
+  <!-- JS Dependencies -->
+  <script src="lib/jquery/jquery.min.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Portal Master JavaScript -->
+  <script>
+    let currentRole = 'student';
+    let selectedUserObject = null;
+    let currentUserSession = null;
+    let debounceTimer = null;
+
+    
+    
+    function viewIdCard(elemId) {
+      const source = document.getElementById(elemId);
+      const container = document.getElementById('idCardPreviewContainer');
+      container.innerHTML = '';
+      const clone = source.cloneNode(true);
+      clone.style.margin = '0 auto'; // Ensure centered
+      // We can scale it up for better viewing if desired
+      clone.style.transform = 'scale(1.2)';
+      clone.style.transformOrigin = 'top center';
+      clone.style.marginBottom = '60px'; // Account for scale
+      container.appendChild(clone);
+      $('#modalViewIdCard').modal('show');
+    }
+
+    function downloadIdCard(elemId, filename) {
+      if(typeof html2canvas === 'undefined') { alert('Library loading, please wait.'); return; }
+      html2canvas(document.getElementById(elemId), { scale: 3 }).then(canvas => {
+        let link = document.createElement('a');
+        link.download = filename + '.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+
+    function handleStudentSelfUpdate(e) {
+      e.preventDefault();
+      if (!currentUserSession || currentUserSession.role !== 'student') return;
+      const payload = {
+        name: document.getElementById('selfName').value,
+        fatherName: document.getElementById('selfFather').value,
+        phone: document.getElementById('selfPhone').value,
+        bloodGroup: document.getElementById('selfBlood').value,
+        dob: document.getElementById('selfDob').value,
+        emergencyContact: document.getElementById('selfEmergency').value,
+        address: document.getElementById('selfAddress').value,
+        password: document.getElementById('selfPassword').value
+      };
+      fetch('/api/portal/student/' + currentUserSession._id, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      })
+      .then(r => r.json())
+      .then(res => {
+        if(res.success) {
+          showToast('Profile updated successfully!', false);
+          $('#modalStudentFullProfile').modal('hide');
+          Object.assign(currentUserSession, payload);
+          renderDashboard(currentUserSession);
+        } else {
+          showToast(res.message || 'Error updating profile', true);
+        }
+      });
+    }
+
+    // Switch Role between Student & Usthad
+    function switchRole(role) {
+      currentRole = role;
+      document.getElementById('btnRoleStudent').classList.toggle('active', role === 'student');
+      document.getElementById('btnRoleUsthad').classList.toggle('active', role === 'usthad');
+
+      const title = document.getElementById('loginTitle');
+      const sub = document.getElementById('loginSub');
+      const input = document.getElementById('inputIdentifier');
+
+      if (role === 'usthad') {
+        title.textContent = 'Usthad Portal Access';
+        sub.textContent = 'Enter your Name to look up your profile';
+        input.placeholder = 'Enter your Name...';
+      } else {
+        title.textContent = 'Student Portal Access';
+        sub.textContent = 'Enter your Admission Number (e.g. ADM101) or Phone Number';
+        input.placeholder = 'e.g. ADM101 or 9876543210';
+      }
+
+      // Reset step
+      backToLookup();
+      handleLiveLookup();
+    }
+
+    let currentMatchesList = [];
+
+    // Live Lookup preview on typing (SELECT OPTION VARANAM)
+    function handleLiveLookup() {
+      clearTimeout(debounceTimer);
+      const val = document.getElementById('inputIdentifier').value.trim();
+      const previewBox = document.getElementById('livePreviewBox');
+      const selectBox = document.getElementById('liveSearchResultsSelect');
+
+      if (!val) {
+        if (previewBox) previewBox.style.display = 'none';
+        if (selectBox) selectBox.style.display = 'none';
+        selectedUserObject = null;
+        currentMatchesList = [];
+        return;
+      }
+
+      debounceTimer = setTimeout(() => {
+        fetch('/api/portal/lookup?q=' + encodeURIComponent(val) + '&role=' + currentRole)
+          .then(r => r.json())
+          .then(data => {
+            if (data.success && data.matches && data.matches.length > 0) {
+              currentMatchesList = data.matches;
+
+              if (currentMatchesList.length > 1) {
+                // Render Selectable Options List
+                let selectHtml = '<div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:12px; max-height:220px; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.08); margin-bottom:15px; padding:6px;">' +
+                  '<div style="font-size:0.75rem; font-weight:700; color:#64748b; padding:6px 10px; border-bottom:1px solid #f1f5f9; text-transform:uppercase;"><i class="fa fa-list"></i> Select matching profile (' + currentMatchesList.length + ' found):</div>';
+
+                currentMatchesList.forEach((item, index) => {
+                  const idText = item.role === 'usthad' ? item.usthadId : item.admissionNo;
+                  const subText = item.role === 'usthad' ? (item.designation || 'Usthad') : ('Batch ' + (item.batchNumber || 'Student'));
+                  const badgeClass = item.role === 'usthad' ? 'badge-usthad' : (item.isAlumni ? 'badge-alumni' : 'badge-student');
+                  const badgeLabel = item.role === 'usthad' ? 'Usthad' : (item.isAlumni ? 'Alumni' : 'Student');
+
+                  selectHtml += '<div onclick="selectUserFromList(' + index + ')" style="display:flex; align-items:center; gap:12px; padding:10px; border-radius:8px; cursor:pointer; transition:background 0.2s; border-bottom:1px solid #f8fafc;" onmouseover="this.style.background=\'#f1f5f9\'" onmouseout="this.style.background=\'transparent\'">' +
+                    '<img src="' + (item.photoUrl || 'img/new_logo.png') + '" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid #e2e8f0;">' +
+                    '<div style="flex:1;">' +
+                      '<div style="font-weight:700; color:#1e293b; font-size:0.92rem;">' + item.name + '</div>' +
+                      '<div style="font-size:0.78rem; color:#64748b;">' + (item.place ? item.place : '') + (item.role === 'usthad' && item.phone ? ' • ' + item.phone : '') + '</div>' +
+                    '</div>' +
+                    '<span class="badge-role ' + badgeClass + '" style="font-size:0.68rem;">' + badgeLabel + '</span>' +
+                  '</div>';
+                });
+
+                selectHtml += '</div>';
+                selectBox.innerHTML = selectHtml;
+                selectBox.style.display = 'block';
+                if (previewBox) previewBox.style.display = 'none';
+              } else {
+                // Single match
+                if (selectBox) selectBox.style.display = 'none';
+                selectUserFromList(0, false);
+              }
+            } else {
+              if (selectBox) selectBox.style.display = 'none';
+              if (previewBox) previewBox.style.display = 'none';
+              selectedUserObject = null;
+            }
+          }).catch(e => {
+            if (selectBox) selectBox.style.display = 'none';
+            if (previewBox) previewBox.style.display = 'none';
+          });
+      }, 250);
+    }
+
+    function selectUserFromList(index, autoProceed = true) {
+      if (!currentMatchesList || !currentMatchesList[index]) return;
+      selectedUserObject = currentMatchesList[index];
+
+      const previewBox = document.getElementById('livePreviewBox');
+      const selectBox = document.getElementById('liveSearchResultsSelect');
+
+      if (selectBox) selectBox.style.display = 'none';
+
+      document.getElementById('previewPhoto').src = selectedUserObject.photoUrl || 'img/new_logo.png';
+      document.getElementById('previewName').textContent = selectedUserObject.name;
+      document.getElementById('previewSub').textContent = selectedUserObject.place ? 'Place: ' + selectedUserObject.place : '';
+      if (selectedUserObject.role === 'usthad' && selectedUserObject.phone) {
+        document.getElementById('previewSub').textContent += ' | Phone: ' + selectedUserObject.phone;
+      }
+
+      const badge = document.getElementById('previewRoleBadge');
+      if (selectedUserObject.role === 'usthad') {
+        badge.className = 'badge-role badge-usthad';
+        badge.textContent = 'Usthad • ' + (selectedUserObject.designation || 'Faculty');
+      } else if (selectedUserObject.isAlumni) {
+        badge.className = 'badge-role badge-alumni';
+        badge.textContent = 'Biruthadhari / Alumni';
+      } else {
+        badge.className = 'badge-role badge-student';
+        badge.textContent = 'Student • ' + (selectedUserObject.className || 'Dars');
+      }
+      previewBox.style.display = 'flex';
+
+      if (autoProceed) {
+        proceedToPassword();
+      }
+    }
+
+    function handleManualLookup() {
+      const val = document.getElementById('inputIdentifier').value.trim();
+      if (!val) {
+        showAlert('Please enter your Name, Admission Number, or Phone Number', 'danger');
+        return;
+      }
+      if (selectedUserObject) {
+        proceedToPassword();
+      } else {
+        showAlert('Looking up record...', 'info');
+        fetch('/api/portal/lookup?q=' + encodeURIComponent(val) + '&role=' + currentRole)
+          .then(r => r.json())
+          .then(data => {
+            if (data.success && data.matches && data.matches.length > 0) {
+              currentMatchesList = data.matches;
+              selectUserFromList(0, true);
+            } else {
+              showAlert(data.message || 'No record found matching "' + val + '"', 'danger');
+            }
+          });
+      }
+    }
+
+    function proceedToPassword() {
+      if (!selectedUserObject) return;
+      document.getElementById('stepLookup').style.display = 'none';
+      document.getElementById('stepPassword').style.display = 'block';
+
+      document.getElementById('selectedPhoto').src = selectedUserObject.photoUrl || 'img/new_logo.png';
+      document.getElementById('selectedName').textContent = selectedUserObject.name;
+      document.getElementById('selectedSub').textContent = selectedUserObject.place ? 'Place: ' + selectedUserObject.place : '';
+      if (selectedUserObject.role === 'usthad' && selectedUserObject.phone) {
+        document.getElementById('selectedSub').textContent += ' | Phone: ' + selectedUserObject.phone;
+      }
+      document.getElementById('inputPassword').focus();
+    }
+
+    function backToLookup() {
+      document.getElementById('stepLookup').style.display = 'block';
+      document.getElementById('stepPassword').style.display = 'none';
+      document.getElementById('loginAlert').innerHTML = '';
+    }
+
+    function togglePasswordVis() {
+      const p = document.getElementById('inputPassword');
+      const icon = document.getElementById('passEyeIcon');
+      if (p.type === 'password') {
+        p.type = 'text';
+        icon.className = 'fa fa-eye-slash';
+      } else {
+        p.type = 'password';
+        icon.className = 'fa fa-eye';
+      }
+    }
+
+    function submitLogin() {
+      const pass = document.getElementById('inputPassword').value.trim();
+      const rawInput = document.getElementById('inputIdentifier').value.trim();
+      const identifier = selectedUserObject ? (selectedUserObject.admissionNo || selectedUserObject.usthadId || selectedUserObject._id) : rawInput;
+      if (!pass) {
+        showAlert('Please enter password (Default is Phone Number)', 'warning');
+        return;
+      }
+
+      showAlert('Authenticating...', 'info');
+      fetch('/api/portal/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role: currentRole,
+          identifier: identifier,
+          password: pass
+        })
+      })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success && res.user) {
+          currentUserSession = res.user;
+          showAlert('Login successful! Loading dashboard...', 'success');
+          setTimeout(() => {
+            renderDashboard(res.user);
+          }, 600);
+        } else {
+          showAlert(res.message || 'Invalid Password', 'danger');
+        }
+      }).catch(err => {
+        showAlert('Server communication error', 'danger');
+      });
+    }
+
+    function showAlert(msg, type) {
+      document.getElementById('loginAlert').innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show rounded-3 text-center small font-weight-bold m-0" role="alert">
+          ${msg}
+        </div>
+      `;
+    }
+
+    // Render Dashboard upon Login
+        function openStudentFullProfileModal() {
+      if(!currentUserSession) return;
+      document.getElementById('selfName').value = currentUserSession.name || '';
+      document.getElementById('selfFather').value = currentUserSession.fatherName || '';
+      document.getElementById('selfPhone').value = currentUserSession.phone || '';
+      document.getElementById('selfBlood').value = currentUserSession.bloodGroup || '';
+      document.getElementById('selfDob').value = currentUserSession.dob || '';
+      document.getElementById('selfEmergency').value = currentUserSession.emergencyContact || '';
+      document.getElementById('selfAddress').value = currentUserSession.address || '';
+      document.getElementById('selfPassword').value = currentUserSession.password || '';
+      document.getElementById('selfDeclaration').checked = false;
+      $('#modalStudentFullProfile').modal('show');
+    }
+
+    function renderDashboard(user) {
+      document.getElementById('loginCard').style.display = 'none';
+        const mainCol = document.getElementById('mainLayoutCol'); if(mainCol) mainCol.className = 'col-lg-11 col-xl-10 transition-all duration-300';
+        const pContainer = document.querySelector('.portal-card-container'); if(pContainer) { pContainer.classList.remove('container'); pContainer.classList.add('container-fluid'); }
+      document.getElementById('dashboardCard').style.display = 'block';
+      const dh = document.querySelector('.dash-header'); if(dh) dh.style.display = 'none';
+
+      document.getElementById('dashUserPhoto').src = user.photoUrl || 'img/new_logo.png';
+      document.getElementById('dashUserName').textContent = user.name;
+      renderQRCodeForUser(user);
+
+      // Inject to ID Cards
+      if (user.role === 'usthad') {
+        if(document.getElementById('uIdName')) {
+          document.getElementById('uIdName').textContent = user.name;
+          document.getElementById('uIdRole').textContent = user.designation || 'Usthad';
+          document.getElementById('uIdNo').innerHTML = 'ID: ' + (user.usthadId || 'N/A');
+          document.getElementById('uIdPhone').innerHTML = '<i class="fa fa-phone"></i> ' + (user.phone || 'N/A');
+          if(user.photoUrl) document.getElementById('uIdPhoto').src = user.photoUrl;
+        }
+      } else {
+        if(document.getElementById('sIdName')) {
+          document.getElementById('sIdName').textContent = user.name;
+          document.getElementById('sIdFather').textContent = 'S/O ' + (user.fatherName || '-');
+          document.getElementById('sIdBatch').textContent = 'Batch ' + (user.batchNumber || user.batchYear || '-');
+          document.getElementById('sIdNo').textContent = 'Adm No: ' + user.admissionNo;
+          document.getElementById('sIdBlood').innerHTML = '<i class="fa fa-tint"></i> Blood: ' + (user.bloodGroup || 'Unknown');
+          document.getElementById('sIdPhone').innerHTML = '<i class="fa fa-phone"></i> ' + (user.phone || '-');
+          if(user.photoUrl) document.getElementById('sIdPhoto').src = user.photoUrl;
+          
+          // Populate Edit Form
+          if (document.getElementById('roName')) {
+            document.getElementById('roName').textContent = user.name || 'Not Provided';
+            document.getElementById('roFather').textContent = user.fatherName || 'Not Provided';
+            document.getElementById('roPhone').textContent = user.phone || 'Not Provided';
+            document.getElementById('roBlood').textContent = user.bloodGroup || 'Not Provided';
+            document.getElementById('roAddress').textContent = user.address || 'Not Provided';
+          }
+        }
+      }
+
+
+      if (user.role === 'usthad') {
+        document.getElementById('dashUserRole').textContent = 'Usthad • ' + (user.designation || 'Faculty') + ' (' + (user.subject || 'Dars') + ')';
+        document.getElementById('dashUserStatus').textContent = 'Respected Usthad';
+        document.getElementById('studentDashContent').style.display = 'none';
+        document.getElementById('usthadDashContent').style.display = 'block';
+        loadUsthadDashboardData();
+        loadExamsUsthad();
+      } else {
+        document.getElementById('dashUserRole').textContent = 'Student • ' + (('Batch ' + (user.batchNumber || '1'))) + ' (' + (user.admissionNo) + ')';
+        document.getElementById('dashUserStatus').textContent = user.status || (user.isAlumni ? 'Biruthadhari / Alumni' : 'Current Student');
+        document.getElementById('studentDashContent').style.display = 'block';
+        document.getElementById('usthadDashContent').style.display = 'none';
+        loadStudentDashboardData();
+      }
+    }
+
+    function handleLogout() {
+      currentUserSession = null;
+      document.getElementById('dashboardCard').style.display = 'none';
+      document.getElementById('loginCard').style.display = 'block';
+      backToLookup();
+    }
+
+    // Student Dashboard Loader (Multi-subject, Rank, Attendance & Printable Progress Cards)
+    function loadStudentDashboardData() {
+      if (!currentUserSession) return;
+      const admNo = currentUserSession.admissionNo;
+
+      // 1. Fetch Student Multi-Subject Progress Cards
+      fetch('/api/portal/student/progress-card?admissionNo=' + encodeURIComponent(admNo))
+        .then(r => r.json())
+        .then(cardData => {
+          const resultsBox = document.getElementById('studentResultsContainer');
+          if (cardData.success && cardData.results && cardData.results.length > 0) {
+            let html = '';
+            cardData.results.forEach(res => {
+              const subList = res.subjectMarks || [];
+              let subRows = '';
+              subList.forEach(s => {
+                subRows += `
+                  <tr>
+                    <td class="small font-weight-bold text-dark">${s.subjectName}</td>
+                    <td class="text-center small">${s.maxMarks}</td>
+                    <td class="text-center font-weight-bold text-success">${s.marksObtained}</td>
+                  </tr>
+                `;
+              });
+
+              html += `
+                <div class="card mb-4 border-0 shadow-sm rounded-4 overflow-hidden">
+                  <div class="card-header bg-gradient-success text-white p-3 d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0a4d2e, #0f6b3f);">
+                    <div>
+                      <h5 class="font-weight-bold m-0 text-warning" style="font-family:'Outfit',sans-serif;">${res.examName}</h5>
+                      <small class="opacity-75">${res.className} • ${new Date(res.createdAt).toLocaleDateString()}</small>
+                    </div>
+                    <div class="text-right">
+                      <span class="badge badge-warning text-dark font-weight-bold px-3 py-2 text-uppercase" style="font-size:0.9rem;">
+                        ${res.rank || 'Pass'}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div class="card-body p-3">
+                    <!-- Key Statistics Cards -->
+                    <div class="row g-2 mb-3 text-center">
+                      <div class="col-4">
+                        <div class="p-2 bg-light rounded-3 border">
+                          <small class="text-muted d-block">Overall Score</small>
+                          <strong class="text-dark font-weight-bold">${res.totalMarksObtained} / ${res.totalMaxMarks}</strong>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="p-2 bg-light rounded-3 border">
+                          <small class="text-muted d-block">Percentage</small>
+                          <strong class="text-success font-weight-bold">${res.percentage}%</strong>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="p-2 bg-light rounded-3 border">
+                          <small class="text-muted d-block">Attendance</small>
+                          <strong class="text-info font-weight-bold">${res.attendancePercentage || 96}%</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Subject Breakdown Table -->
+                    <div class="table-responsive mb-2">
+                      <table class="table table-sm table-bordered m-0">
+                        <thead class="bg-light small">
+                          <tr>
+                            <th>Subject / Kitab</th>
+                            <th class="text-center">Max Marks</th>
+                            <th class="text-center">Marks Obtained</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${subRows || '<tr><td colspan="3" class="text-center text-muted">No subject breakdown recorded</td></tr>'}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                      <small class="text-muted">Grade: <strong class="text-success">${res.grade}</strong> | Teacher: ${res.publishedBy || 'Usthad'}</small>
+                      <button class="btn btn-sm btn-outline-success rounded-pill font-weight-bold" onclick="window.print()">
+                        <i class="fa fa-print"></i> Print Progress Card
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+            resultsBox.innerHTML = html;
+          } else {
+            // Fallback to general dashboard results
+            fetch('/api/portal/student/dashboard?admissionNo=' + encodeURIComponent(admNo))
+              .then(r => r.json())
+              .then(data => {
+                if (data.success && data.results && data.results.length > 0) {
+                  let html = '';
+                  data.results.forEach(r => {
+                    const md = r.marksData || {};
+                    html += `
+                      <div class="card-dashboard-item border-left border-warning" style="border-left-width: 5px !important;">
+                        <div class="d-flex justify-content-between align-items-start">
+                          <div>
+                            <h6 class="font-weight-bold text-dark m-0">${md.examName || r.subject || 'Evaluation Result'}</h6>
+                            <small class="text-muted">${md.subjectName || 'Subject'}</small>
+                          </div>
+                          <span class="badge badge-warning text-dark font-weight-bold px-3 py-2">${md.rank || md.grade || 'Pass'}</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="d-flex justify-content-between small">
+                          <span>Score: <strong>${md.marksObtained || '-'} / ${md.totalMarks || '100'}</strong></span>
+                          <span class="text-muted">By: ${r.senderName || 'Usthad'}</span>
+                        </div>
+                        ${md.remarks ? `<p class="small text-secondary mt-2 mb-0 bg-light p-2 rounded"><em>"${md.remarks}"</em></p>` : ''}
+                      </div>
+                    `;
+                  });
+                  resultsBox.innerHTML = html;
+                } else {
+                  resultsBox.innerHTML = '<p class="text-muted small p-3 bg-light rounded text-center">No exam results published yet for this semester.</p>';
+                }
+              });
+          }
+        });
+
+      // 2. Fetch Notifications and Messages
+      fetch('/api/portal/student/dashboard?admissionNo=' + encodeURIComponent(admNo))
+        .then(r => r.json())
+        .then(data => {
+          if (data.success) {
+            // Render Notifications
+            
+            const notifBox = document.getElementById('studentNotificationsContainer');
+            if (!notifBox) return; // Prevent crashes
+            let combinedHtml = '';
+            
+            if (data.notifications && data.notifications.length > 0) {
+              data.notifications.forEach(n => {
+                combinedHtml += `
+                  <div class="p-2 mb-2 rounded border-left" style="background:var(--bg-card-2); border-left:4px solid var(--info) !important;">
+                    <h6 class="font-weight-bold text-info m-0">${n.subject || 'Announcement'}</h6>
+                    <small class="text-muted d-block mb-1">${new Date(n.createdAt).toLocaleDateString()}</small>
+                    <p class="m-0 small text-dark">${n.content}</p>
+                  </div>
+                `;
+              });
+            }
+
+            if (data.messages && data.messages.length > 0) {
+              data.messages.forEach(m => {
+                const isMe = m.senderRole === 'student';
+                combinedHtml += `
+                  <div class="p-2 mb-2 rounded border-left" style="background:${isMe ? 'var(--bg-card)' : 'var(--bg-card-2)'}; border-left:4px solid ${isMe ? 'var(--secondary)' : 'var(--success)'} !important;">
+                    <div class="d-flex justify-content-between">
+                      <strong class="small text-${isMe ? 'secondary' : 'success'}">${isMe ? 'You' : m.senderName}</strong>
+                      <small class="text-muted">${new Date(m.createdAt).toLocaleDateString()}</small>
+                    </div>
+                    <p class="m-0 small text-dark mt-1">${m.content}</p>
+                  </div>
+                `;
+              });
+            }
+
+            if (!combinedHtml) {
+              combinedHtml = '<p class="text-muted small">No notifications or messages yet.</p>';
+            }
+            notifBox.innerHTML = combinedHtml;
+            
+            // Note: we removed editStudentPhone etc because we have selfPhone populated in renderDashboard.
+          }
+        });
+        
+        // Also populate msgUsthadSelect
+        fetch('/api/portal/usthads').then(r=>r.json()).then(res => {
+          if(res.success) {
+            const sel = document.getElementById('msgUsthadSelect');
+            if(sel) {
+               let opts = '<option value="">Select Usthad...</option>';
+               res.usthads.forEach(u => opts += `<option value="${u._id}">${u.name}</option>`);
+               sel.innerHTML = opts;
+            }
+          }
+        });
+    }
+
+    // Usthad Dashboard Loader
+    
+function loadUsthadDashboardData() {
+      if(!currentUserSession) return;
+      
+      // Update counts
+      fetch('/api/portal/students').then(r=>r.json()).then(data => {
+        if(data.success) {
+          const active = data.students.filter(s => !s.isAlumni).length;
+          const el = document.getElementById('dashTotalStudents');
+          if(el) el.textContent = active;
+          
+          // Also populate students for Direct Message Modal
+          const select = document.getElementById('dmTargetStudent');
+          if(select) {
+            let opts = '<option value="">Select Target Student...</option>';
+            data.students.forEach(s => {
+              if(!s.isAlumni) opts += `<option value="${s.admissionNo}">${s.name} (${s.admissionNo})</option>`;
+            });
+            select.innerHTML = opts;
+          }
+        }
+      }).catch(()=>{});
+
+      // Update exams
+      fetch('/api/portal/exams').then(r=>r.json()).then(data => {
+        if(data.success && data.exams) {
+          let pubHtml = '';
+          let pendHtml = '';
+          data.exams.forEach(e => {
+            const isPub = e.status === 'Published';
+            const item = `<div class="p-2 mb-2 rounded" style="background:var(--bg-card-2); border-left:4px solid ${isPub ? 'var(--success)' : 'var(--danger)'}; cursor:pointer;" onclick="selectExamInMatrix('${e._id}')" title="Click to manage marks">
+              <strong style="color:var(--text);">${e.examName}</strong>
+              <div class="small text-muted">${e.term} • Batch: ${e.batchYear}</div>
+            </div>`;
+            if(isPub) pubHtml += item;
+            else pendHtml += item;
+          });
+          document.getElementById('usthadPublishedExamsList').innerHTML = pubHtml || '<div class="text-muted small">No published exams</div>';
+          document.getElementById('usthadPendingExamsList').innerHTML = pendHtml || '<div class="text-muted small">No pending exams</div>';
+          window.allExamsUsthadCache = data.exams;
+          
+          // Also populate select dropdown
+          const select = document.getElementById('examSelectUsthad');
+          if(select) {
+            let opts = '<option value="">Select Exam...</option>';
+            data.exams.forEach(e => { opts += `<option value="${e._id}">${e.examName} (${e.term})</option>`; });
+            select.innerHTML = opts;
+          }
+        }
+      });
+}
+  
+    function quickSendMark(admNo) {
+      document.getElementById('postMarkStudentSelect').value = admNo;
+      $('#modalPostMark').modal('show');
+    }
+
+
+// ---------------- USTHAD MATRIX LOGIC ----------------
+let currentExamRosterData = null;
+
+function loadExamsUsthad() {
+  fetch('/api/portal/exams').then(r=>r.json()).then(data => {
+    if(data.success && data.exams) {
+      const select = document.getElementById('examSelectUsthad');
+      if(!select) return;
+      let html = '<option value="">Select Exam...</option>';
+      data.exams.forEach(e => { html += `<option value="${e._id}">${e.examName} (${e.term})</option>`; });
+      select.innerHTML = html;
+    }
+  });
+}
+
+function onUsthadExamChange() {
+  const examId = safeGetValue('examSelectUsthad');
+  const batchSelect = document.getElementById('examBatchSelectUsthad');
+  if (examId && window.allExamsUsthadCache) {
+    const exam = window.allExamsUsthadCache.find(e => e._id === examId);
+    if (exam && exam.classSubjects) {
+      const batches = Object.keys(exam.classSubjects);
+      let opts = '<option value="">Select Target Batch</option>';
+      batches.forEach(b => {
+        opts += `<option value="${b}">${b}</option>`;
+      });
+      batchSelect.innerHTML = opts;
+      if (batches.length === 1) {
+        batchSelect.value = batches[0];
+      }
+    }
+  }
+  loadUsthadExamMatrix();
+}
+
+function loadUsthadExamMatrix() {
+  const examId = safeGetValue('examSelectUsthad');
+  const className = safeGetValue('examBatchSelectUsthad');
+  if (!examId || !className) return;
+
+  fetch(`/api/portal/exam/roster?examId=${encodeURIComponent(examId)}&className=${encodeURIComponent(className)}`)
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        currentExamRosterData = data;
+        renderExamMatrixTable();
+      }
+    });
+}
+
+
+
+    function selectExamInMatrix(examId) {
+      const el = document.getElementById('examSelectUsthad');
+      if(el) {
+        el.value = examId;
+        onUsthadExamChange();
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Exam selected!', false);
+      }
+    }
+
+    function renderExamMatrixTable() {
+  if (!currentExamRosterData) return;
+
+  const { exam, subjects, students, existingResults } = currentExamRosterData;
+  const className = safeGetValue('examBatchSelectUsthad');
+
+  // Render Subject Badges Banner
+  const banner = document.getElementById('examSubjectConfigBanner');
+  const bannerTitle = document.getElementById('examBannerTitle');
+  const bannerBadges = document.getElementById('examBannerBadges');
+
+  if (subjects && subjects.length > 0) {
+    bannerTitle.textContent = `Configured Subjects for Batch ${className}:`;
+    let bHtml = '';
+    subjects.forEach(s => {
+      bHtml += `<span class="badge badge-accent">${s.subjectName} (Max: ${s.maxMarks})</span>`;
+    });
+    bannerBadges.innerHTML = bHtml;
+    banner.style.display = 'block';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  // Render Matrix Header
+  const headerRow = document.getElementById('examMatrixHeaderRow');
+  let headerHtml = '<th>Adm No</th><th>Student Name</th>';
+  subjects.forEach(s => {
+    headerHtml += `<th>${s.subjectName} <small>(${s.maxMarks})</small></th>`;
+  });
+  headerHtml += '<th>Attendance (Present/Total)</th><th>Total Score</th><th>%</th><th>Grade</th><th>Batch Rank</th><th>Action</th>';
+  headerRow.innerHTML = headerHtml;
+
+  // Render Student Rows
+  const tbody = document.getElementById('examMatrixTableBody');
+  if (!students || students.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="${subjects.length + 8}" class="text-center text-muted py-4">No students enrolled in Batch ${className}.</td></tr>`;
+    return;
+  }
+
+  let html = '';
+  students.forEach((s, idx) => {
+    const existing = existingResults.find(r => r.admissionNo === s.admissionNo) || {};
+    const existingSubMarks = existing.subjectMarks || [];
+    
+    const hasResult = existing.totalMarksObtained !== undefined;
+    const statusBadge = hasResult ? '<span class="badge badge-success" style="font-size:10px;">Entered</span>' : '<span class="badge badge-danger" style="font-size:10px;">Pending</span>';
+    html += `<tr data-student-id="${s.admissionNo}">
+      <td><code style="font-weight:700; color:var(--accent);">${s.admissionNo}</code></td>
+      <td>
+        <strong style="color:var(--text);">${s.name}</strong><br>
+        ${statusBadge}
+      </td>`;
+
+    // Input for each subject
+    subjects.forEach(sub => {
+      const exSub = existingSubMarks.find(m => m.subjectName === sub.subjectName) || {};
+      const score = exSub.marksObtained !== undefined ? exSub.marksObtained : '';
+      html += `<td>
+        <input type="number" class="form-control form-control-sm matrix-score-input" data-student="${s.admissionNo}" data-subject="${sub.subjectName}" data-max="${sub.maxMarks}" value="${score}" style="width:75px; background:var(--bg-input); color:var(--text); font-weight:700;" min="0" max="${sub.maxMarks}">
+      </td>`;
+    });
+
+    // Attendance inputs
+    const presDays = existing.attendancePresentDays !== undefined ? existing.attendancePresentDays : 100;
+    const totDays = existing.attendanceTotalDays !== undefined ? existing.attendanceTotalDays : 100;
+
+    html += `<td>
+      <div style="display:flex; gap:4px; align-items:center;">
+        <input type="number" class="form-control form-control-sm matrix-att-pres" data-student="${s.admissionNo}" value="${presDays}" style="width:60px; background:var(--bg-input); color:var(--text);" title="Present Days"> /
+        <input type="number" class="form-control form-control-sm matrix-att-tot" data-student="${s.admissionNo}" value="${totDays}" style="width:60px; background:var(--bg-input); color:var(--text);" title="Total Days">
+      </div>
+    </td>
+    <td><strong id="matrixTotal_${s.admissionNo}" style="color:var(--accent);">${existing.totalMarksObtained || 0} / ${existing.totalMaxMarks || 100}</strong></td>
+    <td><span id="matrixPct_${s.admissionNo}">${existing.percentage || 0}%</span></td>
+    <td><span class="badge badge-info" id="matrixGrade_${s.admissionNo}">${existing.grade || '—'}</span></td>
+    <td><span class="badge badge-accent" id="matrixRank_${s.admissionNo}">${existing.rank || '—'}</span></td>
+    <td>
+      <button class="btn btn-outline-danger btn-sm font-weight-bold" onclick="deleteExamMarkUsthad('${s.admissionNo}')" title="Delete Mark">
+        <i class="fa fa-trash"></i>
+      </button>
+    </td>
+    </tr>`;
+  });
+
+  tbody.innerHTML = html;
+}
+
+
+function deleteExamMarkUsthad(admissionNo) {
+  const examId = safeGetValue('examSelectUsthad');
+  if (!examId) return;
+  if (!confirm('Are you sure you want to completely delete the mark record for this student?')) return;
+  
+  fetch('/api/portal/exam/delete-mark', {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ examId, admissionNo })
+  })
+  .then(r => r.json())
+  .then(res => {
+    if(res.success) {
+      showToast('Mark deleted successfully', false);
+      loadUsthadExamMatrix(); // refresh
+    } else {
+      showToast('Failed to delete: ' + res.message, true);
+    }
+  });
+}
+
+function submitExamMarksUsthad() {
+  if (!currentExamRosterData) return;
+
+  const { exam, subjects, students } = currentExamRosterData;
+  const examId = safeGetValue('examSelectUsthad');
+  const className = safeGetValue('examBatchSelectUsthad');
+
+  if (!examId || !className || !students || students.length === 0) {
+    alert('Please select a valid Exam and Batch with students');
+    return;
+  }
+
+  const marksDataPayload = [];
+
+  students.forEach(s => {
+    const subMarksObj = {};
+    subjects.forEach(sub => {
+      const input = document.querySelector(`.matrix-score-input[data-student="${s.admissionNo}"][data-subject="${sub.subjectName}"]`);
+      subMarksObj[sub.subjectName] = input ? Number(input.value || 0) : 0;
+    });
+
+    const presInput = document.querySelector(`.matrix-att-pres[data-student="${s.admissionNo}"]`);
+    const totInput = document.querySelector(`.matrix-att-tot[data-student="${s.admissionNo}"]`);
+
+    marksDataPayload.push({
+      admissionNo: s.admissionNo,
+      studentName: s.name,
+      subjectsConfig: subjects,
+      subjectMarks: subMarksObj,
+      attendancePresentDays: presInput ? Number(presInput.value || 100) : 100,
+      attendanceTotalDays: totInput ? Number(totInput.value || 100) : 100,
+      usthadRemarks: 'Published'
+    });
+  });
+
+  fetch('/api/portal/exam/save-marks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      examId,
+      examName: exam ? exam.examName : 'Semester Exam',
+      className,
+      marksData: marksDataPayload,
+      usthadName: 'Head Usthad'
+    })
+  }).then(r => r.json()).then(res => {
+    alert(res.message || 'Marks and Ranks published!');
+    if (res.success && res.results) {
+      res.results.forEach(r => {
+        const totalEl = document.getElementById(`matrixTotal_${r.admissionNo}`);
+        const pctEl = document.getElementById(`matrixPct_${r.admissionNo}`);
+        const gradeEl = document.getElementById(`matrixGrade_${r.admissionNo}`);
+        const rankEl = document.getElementById(`matrixRank_${r.admissionNo}`);
+
+        if (totalEl) totalEl.textContent = `${r.totalMarksObtained} / ${r.totalMaxMarks}`;
+        if (pctEl) pctEl.textContent = `${r.percentage}%`;
+        if (gradeEl) gradeEl.textContent = r.grade;
+        if (rankEl) rankEl.textContent = r.rank;
+      });
+    }
+  }).catch(() => showAlert('Error publishing exam marks', "warning"));
+}
+
+    // Counter Stats Loader
+    function loadCounterStats() {
+      fetch('/api/portal/counter')
+        .then(r => r.json())
+        .then(data => {
+          if (data.success && data.stats) {
+            document.getElementById('cntAlumni').textContent = data.stats.alumniBiruthadhari;
+            document.getElementById('cntStudents').textContent = data.stats.currentStudents;
+            document.getElementById('cntUsthads').textContent = data.stats.totalUsthads;
+            document.getElementById('cntYears').textContent = data.stats.yearsOfTradition || String(new Date().getFullYear() - 2001);
+          }
+        });
+    }
+
+    // Alumni Search Loader
+    function loadAlumniDirectory() {
+      const q = document.getElementById('searchAlumniInput').value.trim();
+      fetch('/api/portal/alumni?search=' + encodeURIComponent(q))
+        .then(r => r.json())
+        .then(data => {
+          const container = document.getElementById('alumniCardsContainer');
+          if (data.success && data.alumni && data.alumni.length > 0) {
+            let html = '';
+            data.alumni.forEach(a => {
+              html += `
+                <div class="col-lg-4 col-md-6 mb-4">
+                  <div class="alumni-card">
+                    <img src="${a.photoUrl || 'img/new_logo.png'}" alt="Alumni Photo">
+                    <div>
+                      <h5 class="font-weight-bold text-success m-0" style="font-size:1rem;">${a.name}</h5>
+                      <span class="badge badge-alumni my-1">Biruthadhari • Batch ${a.batchNumber || 'Alumni'}</span>
+                      <p class="small text-muted m-0"><i class="fa fa-map-marker text-danger"></i> ${a.place || 'Muttichira'}</p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+            container.innerHTML = html;
+          } else {
+            container.innerHTML = '<div class="col-12 text-center text-muted py-4"><i class="fa fa-info-circle"></i> No Biruthadhari / Alumni record matches your search.</div>';
+          }
+        });
+    }
+
+    
+    function safeGetValue(id) {
+      var el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    // Handlers for Modals & Forms
+    function openChangePasswordModal() { $('#modalChangePassword').modal('show'); }
+    function openStudentMessageModal() { $('#modalStudentMsg').modal('show'); }
+    function openPostMarkModal() { $('#modalPostMark').modal('show'); }
+    
+    function openUsthadDirectMsgModal() {
+      $('#modalUsthadDirectMsg').modal('show');
+    }
+
+    function openUsthadMessagesModal() {
+      if(!currentUserSession) return;
+      fetch('/api/portal/usthad/messages?usthadId=' + currentUserSession.usthadId)
+        .then(r => r.json())
+        .then(data => {
+          const container = document.getElementById('usthadMessagesList');
+          if(data.success && data.messages && data.messages.length > 0) {
+            let h = '';
+            data.messages.forEach(m => {
+              h += `<div class="p-2 mb-2 border rounded" style="background:var(--bg-card-2);">
+                <div class="d-flex justify-content-between">
+                  <strong class="text-primary">${m.senderName} (${m.senderRole})</strong>
+                  <small class="text-muted">${new Date(m.createdAt).toLocaleDateString()}</small>
+                </div>
+                <strong class="small text-dark">${m.subject}</strong>
+                <p class="m-0 small text-dark mt-1">${m.content}</p>
+              </div>`;
+            });
+            container.innerHTML = h;
+          } else {
+            container.innerHTML = '<div class="text-muted text-center p-3">No messages in inbox.</div>';
+          }
+          $('#modalUsthadMessages').modal('show');
+        });
+    }
+
+    function handleUsthadDirectMsgSubmit(e) {
+      e.preventDefault();
+      if(!currentUserSession) return;
+      fetch('/api/portal/usthad/post-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'message',
+          usthadId: currentUserSession.usthadId,
+          usthadName: currentUserSession.name,
+          studentAdmNo: document.getElementById('dmTargetStudent').value,
+          subject: document.getElementById('dmSubject').value,
+          content: document.getElementById('dmBody').value
+        })
+      }).then(r=>r.json()).then(res=>{
+        if(res.success) {
+          showToast('Direct message sent!', false);
+          $('#modalUsthadDirectMsg').modal('hide');
+        } else {
+          showToast(res.message, true);
+        }
+      });
+    }
+
+    function openPostNotificationModal() { $('#modalPostNotif').modal('show'); }
+
+    function handleChangePasswordSubmit(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('chgOldPass').value;
+      const newP = document.getElementById('chgNewPass').value;
+      if (!currentUserSession) return;
+
+      fetch('/api/portal/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role: currentUserSession.role,
+          identifier: currentUserSession.admissionNo || currentUserSession.usthadId,
+          oldPassword: oldP,
+          newPassword: newP
+        })
+      }).then(r => r.json()).then(res => {
+        if (res.success) {
+          alert('Password changed successfully!');
+          $('#modalChangePassword').modal('hide');
+        } else {
+          document.getElementById('chgPassAlert').innerHTML = `<div class="alert alert-danger small p-2 mt-2">${res.message}</div>`;
+        }
+      });
+    }
+
+    function handleSendStudentMsg(e) {
+      e.preventDefault();
+      if (!currentUserSession) return;
+      fetch('/api/portal/student/message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          admissionNo: currentUserSession.admissionNo,
+          studentName: currentUserSession.name,
+          usthadId: document.getElementById('msgUsthadSelect').value,
+          subject: document.getElementById('msgSubject').value,
+          content: document.getElementById('msgContent').value
+        })
+      }).then(r => r.json()).then(res => {
+        alert(res.message || 'Message sent!');
+        $('#modalStudentMsg').modal('hide');
+        loadStudentDashboardData();
+      });
+    }
+
+    function handlePostMarkSubmit(e) {
+      e.preventDefault();
+      if (!currentUserSession) return;
+      fetch('/api/portal/usthad/post-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'mark',
+          usthadId: currentUserSession.usthadId,
+          usthadName: currentUserSession.name,
+          targetStudentNo: document.getElementById('postMarkStudentSelect').value,
+          content: 'Exam Mark Posted',
+          marksData: {
+            examName: document.getElementById('postMarkExamName').value,
+            subjectName: document.getElementById('postMarkSubject').value,
+            marksObtained: document.getElementById('postMarkObtained').value,
+            totalMarks: document.getElementById('postMarkTotal').value,
+            grade: document.getElementById('postMarkGrade').value,
+            remarks: document.getElementById('postMarkRemarks').value
+          }
+        })
+      }).then(r => r.json()).then(res => {
+        alert(res.message || 'Exam Mark Sent!');
+        $('#modalPostMark').modal('hide');
+      });
+    }
+
+    function handlePostNotifSubmit(e) {
+      e.preventDefault();
+      if (!currentUserSession) return;
+      fetch('/api/portal/usthad/post-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'notification',
+          usthadId: currentUserSession.usthadId,
+          usthadName: currentUserSession.name,
+          targetStudentNo: document.getElementById('postNotifTarget').value,
+          subject: document.getElementById('postNotifSubject').value,
+          content: document.getElementById('postNotifContent').value
+        })
+      }).then(r => r.json()).then(res => {
+        alert(res.message || 'Notification broadcasted!');
+        $('#modalPostNotif').modal('hide');
+      });
+    }
+
+    function handleSaveStudentProfile(e) {
+      e.preventDefault();
+      alert('Profile updated successfully!');
+    }
+
+    // Init on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCounterStats();
+      loadAlumniDirectory();
+    });
+  </script>
+
+<!-- HIDDEN ID CARD TEMPLATE (Landscape) -->
+<div id="idCardTemplate" style="display:none; width:600px; height:350px; position:absolute; top:-9999px; left:-9999px; background: url('img/hero_bg.jpg') center/cover; border-radius: 15px; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.5); font-family: 'Outfit', sans-serif;">
+  <div style="background: rgba(10, 77, 46, 0.85); width:100%; height:100%; display:flex; flex-direction:column; padding:20px; color:#fff;">
+    
+    <!-- Top Header -->
+    <div style="display:flex; align-items:center; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom:10px; margin-bottom:15px;">
+      <img src="img/new_logo.png" style="width:50px; height:50px; border-radius:50%; border:2px solid #fff;">
+      <div style="margin-left:15px;">
+        <h2 style="margin:0; font-weight:800; font-size:22px; letter-spacing:1px; text-transform:uppercase;">BAYANUL ULOOM DARS</h2>
+        <p style="margin:0; font-size:12px; opacity:0.9;">Muttichira, Kerala • Estd. 1999</p>
+      </div>
+    </div>
+    
+    <!-- Body Content -->
+    <div style="display:flex; justify-content:space-between; flex:1;">
+      
+      <!-- Left: Photo & QR -->
+      <div style="display:flex; flex-direction:column; align-items:center; width: 130px;">
+        <img id="idCardPhoto" src="img/new_logo.png" style="width:100px; height:120px; object-fit:cover; border-radius:10px; border:3px solid #fff; margin-bottom:10px;">
+        <div id="idCardQR" style="background:#fff; padding:5px; border-radius:5px;"></div>
+      </div>
+      
+      <!-- Right: Details -->
+      <div style="flex:1; padding-left: 20px; display:flex; flex-direction:column; justify-content:center;">
+        <h1 id="idCardName" style="margin:0 0 5px 0; font-size:28px; font-weight:800; color:#ffd700; text-transform:uppercase;">Student Name</h1>
+        
+        <table style="width:100%; font-size:15px; line-height:1.6; margin-top:10px;">
+          <tr>
+            <td style="width:100px; opacity:0.8; font-weight:600;">Son of:</td>
+            <td id="idCardFather" style="font-weight:700;">Father Name</td>
+          </tr>
+          <tr>
+            <td style="opacity:0.8; font-weight:600;">Batch:</td>
+            <td id="idCardBatch" style="font-weight:700;">Batch 1</td>
+          </tr>
+          <tr>
+            <td style="opacity:0.8; font-weight:600;">Adm No:</td>
+            <td id="idCardAdmNo" style="font-weight:700;">ADM123</td>
+          </tr>
+          <tr>
+            <td style="opacity:0.8; font-weight:600;">Phone:</td>
+            <td id="idCardPhone" style="font-weight:700;">9876543210</td>
+          </tr>
+        </table>
+        
+        <div style="margin-top:auto; background:rgba(255,255,255,0.15); padding:8px 12px; border-radius:8px; font-size:11px; text-align:center; font-style:italic;">
+          "Seeking knowledge is an obligation upon every Muslim."
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+function renderQRCodeForUser(user) {
+  const qrContainerDash = document.getElementById('dashQRCode');
+  const qrContainerID = document.getElementById('idCardQR');
+  if (!qrContainerDash || !qrContainerID) return;
+  qrContainerDash.innerHTML = '';
+  qrContainerID.innerHTML = '';
+  
+  if (!user || user.role !== 'student') return;
+  
+  const scanUrl = window.location.origin + '/login.html?user=' + (user.admissionNo || user._id);
+  
+  try {
+    new QRCode(qrContainerDash, {
+      text: scanUrl,
+      width: 60,
+      height: 60,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.L
+    });
+    
+    new QRCode(qrContainerID, {
+      text: scanUrl,
+      width: 80,
+      height: 80,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.L
+    });
+  } catch (e) {
+    console.error('QRCode generation failed', e);
+  }
+  
+  qrContainerDash.style.display = 'block';
+  document.getElementById('btnDownloadID').style.display = 'inline-block';
+}
+
+function downloadIDCard() {
+  const user = currentUserSession;
+  if (!user) return;
+  
+  document.getElementById('idCardPhoto').src = user.photoUrl || 'img/new_logo.png';
+  document.getElementById('idCardName').textContent = user.name || '';
+  document.getElementById('idCardFather').textContent = user.fatherName || 'N/A';
+  document.getElementById('idCardBatch').textContent = 'Batch ' + (user.batchNumber || 'N/A');
+  document.getElementById('idCardAdmNo').textContent = user.admissionNo || '';
+  document.getElementById('idCardPhone').textContent = user.phone || '';
+  
+  const idCardEl = document.getElementById('idCardTemplate');
+  idCardEl.style.display = 'block';
+  
+  // Give it a moment to render display:block before capturing
+  setTimeout(() => {
+    html2canvas(idCardEl, { scale: 3, backgroundColor: null, useCORS: true }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = (user.name || 'Student') + '_ID_Card.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      idCardEl.style.display = 'none';
+    });
+  }, 300);
+}
+
+// Check URL for ?user= to auto-lookup
+window.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const autoUser = urlParams.get('user');
+  if (autoUser) {
+    const input = document.getElementById('inputIdentifier');
+    if(input) {
+      input.value = autoUser;
+      setTimeout(() => {
+        handleLiveLookup();
+      }, 500);
+    }
+  }
+});
+</script>
+
+  <div style="position:fixed; bottom:10px; right:10px; font-size:12px; color:rgba(255,255,255,0.3); z-index:9999; pointer-events:none;">
+    Version 2.1
+  </div>
+
+<!-- Global Cropper Modal -->
+<div class="modal fade" id="cropperModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:#1e293b; color:var(--text); border-radius:12px; border:1px solid var(--border-soft);">
+      <div class="modal-header border-0">
+        <h5 class="modal-title font-weight-bold text-accent"><i class="fa fa-crop"></i> Crop Profile Photo</h5>
+        <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <div style="max-height: 400px; width: 100%; overflow: hidden; border-radius:8px;">
+          <img id="cropperImage" style="max-width: 100%; display: block;">
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary rounded-pill" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-accent rounded-pill" id="btnCropSave">Upload & Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Modal: Usthad Messages -->
+  <div class="modal fade" id="modalUsthadMessages">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow-lg" style="background:#1e293b; color:var(--text);">
+        <div class="modal-header bg-secondary text-white border-0">
+          <h5 class="modal-title font-weight-bold"><i class="fa fa-envelope"></i> Messages from Students</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body p-4" id="usthadMessagesContainer">
+          <div class="text-center text-muted"><i class="fa fa-spinner fa-spin fa-2x"></i><br>Loading messages...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: Usthad Direct Message to Student -->
+  <div class="modal fade" id="modalUsthadDirectMsg">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg" style="background:#1e293b; color:var(--text);">
+        <div class="modal-header bg-primary text-white border-0">
+          <h5 class="modal-title font-weight-bold"><i class="fa fa-paper-plane"></i> Direct Message to Student</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body p-4">
+          <form onsubmit="handleUsthadDirectMsgSubmit(event)">
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Select Target Student</label>
+              <select id="dmTargetStudent" class="form-control" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required>
+                <!-- Populated via JS -->
+              </select>
+            </div>
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Subject / Title</label>
+              <input type="text" id="dmSubject" class="form-control" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required placeholder="e.g. Warning / Appreciation">
+            </div>
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Message Details</label>
+              <textarea id="dmContent" class="form-control" rows="3" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required placeholder="Write message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary text-white font-weight-bold w-100 rounded-pill py-2">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: View ID Card -->
+  <div class="modal fade" id="modalViewIdCard">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg" style="background:#1e293b; color:var(--text); text-align:center;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title font-weight-bold text-primary"><i class="fa fa-id-badge"></i> ID Card Preview</h5>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body p-4 d-flex justify-content-center" id="idCardPreviewContainer">
+          <!-- Copied ID card goes here -->
+        </div>
+        <div class="modal-footer border-0 justify-content-center">
+          <button type="button" class="btn btn-secondary rounded-pill font-weight-bold px-4" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: Post Notification / Broadcast (Usthad) -->
+  <div class="modal fade" id="modalPostNotif">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg" style="background:#1e293b; color:var(--text);">
+        <div class="modal-header bg-info text-white border-0">
+          <h5 class="modal-title font-weight-bold"><i class="fa fa-bullhorn"></i> Broadcast Notification</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body p-4">
+          <form onsubmit="handlePostNotifSubmit(event)">
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Title / Subject</label>
+              <input type="text" id="notifTitle" class="form-control" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required placeholder="e.g. Exam Tomorrow">
+            </div>
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Message Content</label>
+              <textarea id="notifMessage" class="form-control" rows="4" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required placeholder="Write your broadcast message here..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-info font-weight-bold w-100 rounded-pill py-2 text-white">
+              <i class="fa fa-send"></i> Send Broadcast
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Send Message to Usthad (Student) -->
+  <div class="modal fade" id="modalStudentMsg">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg" style="background:#1e293b; color:var(--text);">
+        <div class="modal-header bg-info text-white border-0">
+          <h5 class="modal-title font-weight-bold"><i class="fa fa-envelope"></i> Send Message to Usthad</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body p-4">
+          <form onsubmit="handleSendStudentMsg(event)">
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Select Usthad</label>
+              <select id="msgUsthadSelect" class="form-control" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required>
+                <option value="">Select Usthad...</option>
+                <!-- Populated via JS -->
+              </select>
+            </div>
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Subject</label>
+              <input type="text" id="msgSubject" class="form-control" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required placeholder="e.g. Leave Request">
+            </div>
+            <div class="form-group mb-3">
+              <label class="small font-weight-bold text-muted">Message Details</label>
+              <textarea id="msgBody" class="form-control" rows="4" style="background:var(--bg-input); color:var(--text); border:1px solid var(--border-soft);" required placeholder="Write your message here..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-info font-weight-bold w-100 rounded-pill py-2 text-white">
+              <i class="fa fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FULL STUDENT PROFILE MODAL -->
+  <div class="modal fade" id="modalStudentFullProfile">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="background:#1e293b; color:var(--text); border:1px solid var(--border-soft); border-radius:16px;">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title font-weight-bold text-primary"><i class="fa fa-user-edit"></i> Complete Your Profile (Official Data)</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <form onsubmit="handleStudentSelfUpdate(event)">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Full Name <span class="text-danger">*</span></label>
+                <input type="text" id="selfName" class="form-control" style="background:var(--bg-input); color:var(--text);" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Father / Guardian Name <span class="text-danger">*</span></label>
+                <input type="text" id="selfFather" class="form-control" style="background:var(--bg-input); color:var(--text);" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Phone Number <span class="text-danger">*</span></label>
+                <input type="text" id="selfPhone" class="form-control" style="background:var(--bg-input); color:var(--text);" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Blood Group</label>
+                <select id="selfBlood" class="form-control" style="background:var(--bg-input); color:var(--text);">
+                  <option value="">Unknown</option>
+                  <option>O+</option><option>O-</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Date of Birth</label>
+                <input type="date" id="selfDob" class="form-control" style="background:var(--bg-input); color:var(--text);">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Emergency Contact</label>
+                <input type="text" id="selfEmergency" class="form-control" style="background:var(--bg-input); color:var(--text);">
+              </div>
+              <div class="col-12 mb-3">
+                <label class="small font-weight-bold text-muted">Full Address</label>
+                <textarea id="selfAddress" class="form-control" rows="2" style="background:var(--bg-input); color:var(--text);"></textarea>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="small font-weight-bold text-muted">Login Password</label>
+                <input type="text" id="selfPassword" class="form-control" style="background:var(--bg-input); color:var(--text);">
+                <small class="text-danger">Updates immediately.</small>
+              </div>
+            </div>
+            <hr>
+            <div class="form-check p-3 bg-dark rounded border border-warning text-warning mb-3">
+              <input class="form-check-input ml-1 mt-2" type="checkbox" id="selfDeclaration" required>
+              <label class="form-check-label ml-4" for="selfDeclaration" style="font-size:0.95rem; font-weight:bold;">
+                I hereby declare that the information provided above is true and accurate. I understand that my official details like Name, Phone, and Password will be updated in the Admin records upon submission.
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0">
+            <button type="button" class="btn btn-secondary rounded-pill font-weight-bold" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary rounded-pill font-weight-bold px-4"><i class="fa fa-save"></i> Submit Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE STUDENT MARK ENTRY MODAL -->
+  <div class="modal fade" id="modalSingleStudentMark">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background:#1e293b; color:var(--text); border:1px solid var(--border-soft); border-radius:16px;">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title font-weight-bold text-success"><i class="fa fa-graduation-cap"></i> Enter/Edit Marks</h5>
+          <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+        </div>
+        <form onsubmit="saveSingleStudentMark(event)">
+          <div class="modal-body">
+            <h6 id="singleMarkStudentName" class="text-warning font-weight-bold mb-4 border-bottom pb-2"></h6>
+            <div id="singleMarkInputsContainer"></div>
+          </div>
+          <div class="modal-footer border-top-0">
+            <button type="button" class="btn btn-secondary rounded-pill font-weight-bold" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success rounded-pill font-weight-bold px-4">Publish/Save Marks</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

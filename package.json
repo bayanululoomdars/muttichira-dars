@@ -1,0 +1,30 @@
+{
+  "name": "albayan",
+  "version": "1.0.0",
+  "description": "AL BAYAN MEDIA - Muttichira Bayanul Uloom Dars Website",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "deploy": "npx gh-pages -d public"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^10.9.0",
+    "multer": "^2.5.0",
+    "node-telegram-bot-api": "^2.1.0"
+  },
+  "keywords": [
+    "albayan",
+    "dars",
+    "bayanululoom"
+  ],
+  "author": "AL BAYAN MEDIA WING",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.7.0"
+  }
+}

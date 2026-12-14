@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.zip
+*.csv
+public/uploads/
+local_db.json
+raw_users.txt
+scripts/replace_current_students.js
+import_*.js
+insert_usthads*.js
+seed_*.js
+update_usthads.js
+run_import_upload.js
+public/*_preview.html
+
