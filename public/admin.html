@@ -2094,6 +2094,17 @@
               <select id="portalBatchFilter" onchange="filterPortalUsersAdmin()" class="form-control" style="width: 150px; background:var(--bg-input); border-color:var(--border-soft); color:var(--text);">
                 <option value="all">All Batches</option>
               </select>
+              <select id="portalBloodFilter" onchange="filterPortalUsersAdmin()" class="form-control" style="width: 150px; background:var(--bg-input); border-color:var(--border-soft); color:var(--text);">
+                <option value="all">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
               <div style="display:flex; gap:6px; flex-wrap:wrap; width:100%;">
                   <button class="btn btn-outline-secondary btn-sm portal-filter-btn active" id="pfilter-student" onclick="setPortalFilter('student')" style="font-weight:bold; padding:8px 16px;">Manage Students & Alumni <span id="badge-students" style="background:linear-gradient(135deg, #0d47a1, #1e88e5);color:white;border-radius:12px;padding:2px 8px;font-size:12px;margin-left:5px;">0</span></button>
                   <button class="btn btn-outline-secondary btn-sm portal-filter-btn" id="pfilter-usthad" onclick="setPortalFilter('usthad')" style="font-weight:bold; padding:8px 16px;">Manage Usthads <span id="badge-usthads" style="background:linear-gradient(135deg, #0d47a1, #1e88e5);color:white;border-radius:12px;padding:2px 8px;font-size:12px;margin-left:5px;">0</span></button>
@@ -2235,9 +2246,9 @@
                   <input type="text" id="adminStudentPhone" class="form-control" placeholder="e.g. 9876543210" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Login Password</label>
+                  <label class="form-label">Login Password <small class="text-muted">(View Only)</small></label>
                   <div class="input-group">
-                    <input type="password" id="adminStudentPassword" class="form-control" placeholder="Auto-generated if empty">
+                    <input type="text" id="adminStudentPassword" class="form-control" value="1234" readonly style="background:#f1f5f9; cursor:not-allowed;" placeholder="1234">
                     <div class="input-group-append">
                       <button class="btn btn-outline-secondary" type="button" onclick="toggleAdminStudentPwd()" title="Show/Hide Password" style="border-radius: 0 8px 8px 0; border:1px solid #cbd5e1; background:#f8fafc;">
                         <i id="eyeAdminStudentPwd" class="fa fa-eye"></i>
@@ -3227,6 +3238,7 @@ function filterPortalUsersAdmin() {
 function renderPortalUsersAdmin() {
   var query = (safeGetValue('portalSearchInput') || '').toLowerCase().trim();
   var selectedBatch = (safeGetValue('portalBatchFilter') || 'all').toString().trim();
+  var selectedBlood = (safeGetValue('portalBloodFilter') || 'all').toString().trim().toUpperCase();
   var filtered = allPortalUsersCache.filter(u => {
     if (currentPortalFilter !== 'all') {
       if (currentPortalFilter === 'student' && u.role !== 'student') return false;
@@ -3240,6 +3252,10 @@ function renderPortalUsersAdmin() {
       var uBatch = String(u.batchNumber || '').replace(/^batch\s*/i, '').trim();
       var fBatch = selectedBatch.replace(/^batch\s*/i, '').trim();
       if (uBatch !== fBatch) return false;
+    }
+    if (selectedBlood && selectedBlood !== 'ALL' && u.role === 'student') {
+      var uBlood = String(u.bloodGroup || '').trim().toUpperCase();
+      if (uBlood !== selectedBlood) return false;
     }
     if (query) {
       var nameMatch = (u.name || '').toLowerCase().includes(query);
