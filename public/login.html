@@ -1185,31 +1185,24 @@
       flex-shrink: 0;
     }
 
-    /* Portrait CR80 ID Card 3D Flip */
+    /* Portrait CR80 ID Card Side-by-Side */
     .landscape-perspective {
-      perspective: 1200px;
       width: 100%;
-      max-width: 340px;
+      max-width: 700px;
       margin: 0 auto;
     }
     .landscape-card-inner {
       width: 100%;
-      max-width: 340px;
-      aspect-ratio: 54 / 85.6;
-      position: relative;
-      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
-    }
-    .landscape-card-inner.flipped {
-      transform: rotateY(180deg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
     }
     .landscape-front, .landscape-back {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      position: relative;
+      width: 316px;
+      height: 501px;
+      flex-shrink: 0;
       border-radius: 14px;
       box-shadow: 0 15px 35px rgba(0,0,0,0.28);
       overflow: hidden;
@@ -1226,7 +1219,6 @@
     .landscape-back {
       background: #2e1a47;
       color: #ffffff;
-      transform: rotateY(180deg);
     }
 
     /* My Datas Gallery Grid */
@@ -7243,10 +7235,7 @@ function downloadIDCard() {
             <i class="fa fa-check-circle text-warning mr-1"></i> <strong>PVC Card Printing Ready:</strong> സൈസ്: <strong>54 × 85.6 mm (Standard CR80 Portrait)</strong>. പി.ഡി.എഫിൽ 2 പേജുകളായി ഫ്രണ്ട് &amp; ബാക്ക് സൈഡുകൾ തയ്യാറാണ് (Direct Print for PVC / Inkjet Card Printers).
           </div>
         </div>
-        <div class="modal-footer border-top-0 pt-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <button type="button" class="btn btn-outline-light rounded-pill font-weight-bold btn-sm" onclick="flipLandscapeCard()">
-            <i class="fa fa-refresh mr-1"></i> Flip Card (Front / Back)
-          </button>
+        <div class="modal-footer border-top-0 pt-0 d-flex flex-wrap justify-content-end align-items-center gap-2">
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <button type="button" class="btn btn-secondary rounded-pill font-weight-bold btn-sm" data-dismiss="modal">Close</button>
             <button type="button" class="btn btn-success rounded-pill font-weight-bold px-4 py-2 shadow" id="btnDownloadCR80PDF" onclick="downloadLandscapeCardPDF()">
