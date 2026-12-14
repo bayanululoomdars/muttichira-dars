@@ -5934,14 +5934,14 @@ function downloadIDCard() {
           clone.classList.remove('landscape-front');
 
           if (isBack) {
-            clone.style.background = '#2e1a47';
+            clone.style.background = "url('img/id_card_back_bg.jpg') center/100% 100% no-repeat";
             clone.style.color = '#ffffff';
 
             // Transfer rendered QR canvas/img from source to clone
             const origCanvas = sourceElem.querySelector('#landscapeQrBox canvas');
             const origImg = sourceElem.querySelector('#landscapeQrBox img');
             const cloneQrBox = clone.querySelector('#landscapeQrBox');
-            const pdfQrSize = 122;
+            const pdfQrSize = 104;
 
             if (cloneQrBox) {
               cloneQrBox.style.width = pdfQrSize + 'px';
@@ -5960,8 +5960,8 @@ function downloadIDCard() {
               }
             }
           } else {
-            clone.style.background = '#f3f2f7';
-            clone.style.color = '#1a1625';
+            clone.style.background = "url('img/id_card_front_bg.jpg') center/100% 100% no-repeat";
+            clone.style.color = '#111111';
           }
 
           document.body.appendChild(clone);
@@ -7220,105 +7220,28 @@ function downloadIDCard() {
             <div class="landscape-card-inner" id="landscapeFlipCardInner">
               
               <!-- ===== FRONT SIDE ===== -->
-              <div class="landscape-front" id="landscapeFrontSide" style="position:relative; background:#f3f2f7;">
-                <!-- Angled Deep Purple Header -->
-                <div style="position:relative; width:100%; height:172px; background:#2e1a47; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 76%); -webkit-clip-path:polygon(0 0, 100% 0, 100% 100%, 0 76%); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:14px; text-align:center; overflow:hidden; flex-shrink:0;">
-                  <!-- Subtle triangle pattern overlay -->
-                  <div style="position:absolute; inset:0; opacity:0.12; background-image:radial-gradient(#ffffff 1px, transparent 1px); background-size:12px 12px; pointer-events:none;"></div>
-                  <img src="img/new_logo.png" style="width:42px; height:42px; object-fit:contain; filter:brightness(0) invert(1); margin-bottom:2px; position:relative; z-index:1;">
-                  <div style="font-size:12px; font-weight:700; color:#ffffff; line-height:1.2; position:relative; z-index:1;">درس بيان العلوم</div>
-                  <div style="font-size:7px; font-weight:700; color:#e2dcf0; letter-spacing:0.8px; margin-bottom:4px; position:relative; z-index:1;">DARS BAYANUL ULOOM</div>
-                  <div style="font-size:12.5px; font-weight:800; color:#ffffff; letter-spacing:0.4px; line-height:1.15; position:relative; z-index:1;">BAYANUL ULOOM DARS</div>
-                  <div style="font-size:7.5px; color:#e2dcf0; line-height:1.35; margin-top:2px; position:relative; z-index:1;">
-                    MUTTICHIRA, MOONNIYUR PO.<br>
-                    MALAPPURAM, KERALA<br>
-                    PIN-676311
-                  </div>
-                </div>
+              <div class="landscape-front" id="landscapeFrontSide" style="position:relative; background:url('img/id_card_front_bg.jpg') center/100% 100% no-repeat;">
+                <!-- Photo inside the card's photo frame -->
+                <img id="licPhoto" src="img/new_logo.png" style="position:absolute; top:38.5%; left:35.3%; width:29.4%; height:24.3%; border-radius:16px; object-fit:cover;">
 
-                <!-- Diagonal Purple Stripes (Left) -->
-                <div style="position:absolute; top:138px; left:-6px; width:105px; transform:rotate(14deg); display:flex; flex-direction:column; gap:5px; pointer-events:none; z-index:2;">
-                  <div style="height:8px; width:100%; background:#2e1a47;"></div>
-                  <div style="height:8px; width:76%; background:#523775;"></div>
-                  <div style="height:8px; width:54%; background:#7a609c;"></div>
-                  <div style="height:8px; width:34%; background:#a792c2;"></div>
-                </div>
+                <!-- Name centered below photo -->
+                <div id="licName" style="position:absolute; top:66.5%; left:8%; width:84%; text-align:center; font-size:15px; font-weight:800; color:#111111; text-transform:uppercase; letter-spacing:0.3px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
 
-                <!-- Photo & Details -->
-                <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px 22px 6px; position:relative; z-index:3; margin-top:-10px;">
-                  <div style="width:94px; height:114px; border-radius:14px; border:2.5px solid #2e1a47; overflow:hidden; background:#ffffff; box-shadow:0 4px 12px rgba(46,26,71,0.18); margin-bottom:12px;">
-                    <img id="licPhoto" src="img/new_logo.png" style="width:100%; height:100%; object-fit:cover;">
-                  </div>
-
-                  <div id="licName" style="font-size:15.5px; font-weight:800; color:#111111; text-transform:uppercase; letter-spacing:0.4px; text-align:center; line-height:1.2; margin-bottom:10px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
-
-                  <table style="width:86%; max-width:250px; margin:0 auto; border-collapse:collapse; font-size:11.5px; color:#1e1b2e; line-height:1.55;">
-                    <tr>
-                      <td id="licIdLabel" style="width:66px; font-weight:600; color:#2e2a3b; padding:1px 0;">ID</td>
-                      <td style="font-weight:700; padding:1px 0;">:<span id="licId">-</span></td>
-                    </tr>
-                    <tr>
-                      <td id="licFatherLabel" style="font-weight:600; color:#2e2a3b; padding:1px 0;">PARENT</td>
-                      <td style="font-weight:600; padding:1px 0;">:<span id="licFather">-</span></td>
-                    </tr>
-                    <tr>
-                      <td style="font-weight:600; color:#2e2a3b; padding:1px 0;">PLACE</td>
-                      <td style="font-weight:600; padding:1px 0;">:<span id="licPlace">-</span></td>
-                    </tr>
-                    <tr>
-                      <td style="font-weight:600; color:#2e2a3b; padding:1px 0;">DOB</td>
-                      <td style="font-weight:600; padding:1px 0;">:<span id="licDob">-</span></td>
-                    </tr>
-                    <tr>
-                      <td style="font-weight:600; color:#2e2a3b; padding:1px 0;">PH NO</td>
-                      <td style="font-weight:600; padding:1px 0;">:<span id="licPhone">-</span></td>
-                    </tr>
-                  </table>
-                </div>
-
-                <!-- Bottom 3-Tone Bar with Principal Signature -->
-                <div style="width:100%; height:28px; display:flex; align-items:stretch; flex-shrink:0;">
-                  <div style="flex:1; background:#5e4380;"></div>
-                  <div style="flex:1; background:#9a85b8;"></div>
-                  <div style="flex:1.25; background:#d5cbe4; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 8px;">
-                    <span style="font-size:10.5px; font-weight:600; color:#1a1625;">principle</span>
-                    <svg width="26" height="18" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-                      <path d="M6 22C10 12 16 4 19 6C21 7.5 13 20 15 21C17 22 24 8 27 10C29 11.5 21 21 23 22C25 23 31 14 35 12" stroke="#2e1a47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M4 17C14 15 26 14 36 16" stroke="#2e1a47" stroke-width="1.1" stroke-linecap="round"/>
-                    </svg>
-                  </div>
+                <!-- Dynamic values aligned next to the colons -->
+                <div style="position:absolute; top:73.2%; left:48.2%; width:45%; font-size:12px; font-weight:600; color:#111111; line-height:1.88; text-align:left;">
+                  <div id="licId" style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                  <div id="licFather" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                  <div id="licPlace" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                  <div id="licDob" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
+                  <div id="licPhone" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</div>
                 </div>
               </div>
 
               <!-- ===== BACK SIDE ===== -->
-              <div class="landscape-back" id="landscapeBackSide" style="background:#2e1a47; color:#ffffff; display:flex; flex-direction:column; justify-content:space-between;">
-                <!-- Top Geometric Arch Pattern -->
-                <div style="width:100%; height:146px; background:#2e1a47; display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); gap:0; overflow:hidden; flex-shrink:0;">
-                  <div style="background:#ffffff; border-bottom-left-radius:42px; border-bottom-right-radius:42px;"></div>
-                  <div style="background:#ffffff; border-bottom-left-radius:42px; border-bottom-right-radius:42px;"></div>
-                  <div style="background:#ffffff; border-bottom-left-radius:42px;"></div>
-                  <div style="background:#ffffff; border-top-right-radius:42px;"></div>
-                  <div style="background:#ffffff; border-top-left-radius:42px; border-top-right-radius:42px;"></div>
-                  <div style="background:#ffffff; border-top-left-radius:42px; border-top-right-radius:42px;"></div>
-                </div>
-
-                <!-- Center QR & Contact Info -->
-                <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px 20px; text-align:center;">
-                  <div id="landscapeQrWrapper" style="background:#ffffff; padding:8px; border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,0.3); display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px;">
-                    <div id="landscapeQrBox" style="width:122px; height:122px; display:flex; align-items:center; justify-content:center; overflow:hidden;"></div>
-                  </div>
-
-                  <div style="font-size:15px; font-weight:600; color:#ffffff; margin-bottom:2px;">Contact Us</div>
-                  <div style="font-size:17px; font-weight:800; color:#ffffff; letter-spacing:0.4px; margin-bottom:28px;">+91 9526 919 218</div>
-
-                  <div style="font-size:11.5px; font-weight:500; color:#e2dcf0; margin-bottom:8px;">darsbayanululoom@gmail.com</div>
-                  <div style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:13px; color:#ffffff; margin-bottom:3px;">
-                    <i class="fa fa-facebook"></i>
-                    <i class="fa fa-instagram"></i>
-                    <span style="font-weight:800; font-size:12px;">𝕏</span>
-                    <i class="fa fa-youtube-play"></i>
-                  </div>
-                  <div style="font-size:11.5px; font-weight:600; color:#ffffff;">muttichiradars</div>
+              <div class="landscape-back" id="landscapeBackSide" style="position:relative; background:url('img/id_card_back_bg.jpg') center/100% 100% no-repeat;">
+                <!-- Dynamic QR Code inside the white rounded square -->
+                <div id="landscapeQrWrapper" style="position:absolute; top:45.6%; left:33.8%; width:32.4%; height:20.4%; display:flex; align-items:center; justify-content:center; padding:0;">
+                  <div id="landscapeQrBox" style="width:104px; height:104px; display:flex; align-items:center; justify-content:center; overflow:hidden;"></div>
                 </div>
               </div>
 
