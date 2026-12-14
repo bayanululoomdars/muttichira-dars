@@ -32,8 +32,8 @@ async function uploadToTelegram(buffer, filename, mimetype) {
   let method = 'sendDocument';
   let field = 'document';
   
-  // Choose correct Telegram API method
-  if (mimetype && mimetype.startsWith('image/')) {
+  // Choose correct Telegram API method (keep PNG as document to preserve transparency)
+  if (mimetype && mimetype.startsWith('image/') && mimetype !== 'image/png') {
     method = 'sendPhoto';
     field = 'photo';
   } else if (mimetype && mimetype.startsWith('video/')) {

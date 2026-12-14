@@ -8,6 +8,7 @@ const Exam = require('../models/Exam');
 const ExamResult = require('../models/ExamResult');
 const Batch = require('../models/Batch');
 const { scheduleSave, saveLocalDb, uploadDbToTelegram, dbState } = require('../config/telegramDB');
+const { uploadToTelegram } = require('../config/telegramStorage');
 
 // Utility to format dates as DD MM YYYY
 function formatDateDMY(val) {
@@ -606,24 +607,20 @@ exports.getStudentsAdmin = async (req, res) => {
 };
 
 
-function processBase64ImageSync(base64Str, userId) {
+async function processBase64ImageToTelegram(base64Str, userId) {
   if (!base64Str || !base64Str.startsWith('data:image')) return base64Str;
   try {
     const matches = base64Str.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
     if (!matches || matches.length !== 3) return base64Str;
-    const ext = matches[1].split('/')[1] || 'jpg';
+    const mimeType = matches[1] || 'image/jpeg';
+    const ext = mimeType.split('/')[1] || 'jpg';
     const buffer = Buffer.from(matches[2], 'base64');
     const fileName = userId + '_' + Date.now() + '.' + ext;
-    const uploadDir = require('path').join(__dirname, '../public/uploads');
-    if (!require('fs').existsSync(uploadDir)) {
-      require('fs').mkdirSync(uploadDir, { recursive: true });
-    }
-    const filePath = require('path').join(uploadDir, fileName);
-    require('fs').writeFileSync(filePath, buffer);
-    return 'uploads/' + fileName;
-  } catch(e) {
-    console.error('Base64 processing error:', e);
-    return '';
+    const fileId = await uploadToTelegram(buffer, fileName, mimeType);
+    return '/api/media/tg/' + fileId;
+  } catch (e) {
+    console.error('Telegram base64 upload fallback error:', e.message);
+    return base64Str;
   }
 }
 
@@ -641,7 +638,7 @@ exports.addStudentAdmin = async (req, res) => {
     if (req.file && req.file.path) {
       finalPhotoUrl = req.file.path;
     } else if (finalPhotoUrl && finalPhotoUrl.startsWith('data:image')) {
-      finalPhotoUrl = processBase64ImageSync(finalPhotoUrl, autoAdmNo);
+      finalPhotoUrl = await processBase64ImageToTelegram(finalPhotoUrl, autoAdmNo);
     }
 
     const newStudentData = {
@@ -752,7 +749,7 @@ exports.updateStudentAdmin = async (req, res) => {
     if (req.file && req.file.path) {
       updates.photoUrl = req.file.path;
     } else if (updates.photoUrl && updates.photoUrl.startsWith('data:image')) {
-      updates.photoUrl = processBase64ImageSync(updates.photoUrl, id);
+      updates.photoUrl = await processBase64ImageToTelegram(updates.photoUrl, id);
     }
     if (updates.isAlumni !== undefined) updates.isAlumni = Boolean(updates.isAlumni === true || updates.isAlumni === 'true' || updates.status === 'Biruthadhari / Alumni');
 
@@ -811,7 +808,7 @@ exports.addUsthadAdmin = async (req, res) => {
     if (req.file && req.file.path) {
       finalPhotoUrl = req.file.path;
     } else if (finalPhotoUrl && finalPhotoUrl.startsWith('data:image')) {
-      finalPhotoUrl = processBase64ImageSync(finalPhotoUrl, autoId);
+      finalPhotoUrl = await processBase64ImageToTelegram(finalPhotoUrl, autoId);
     }
 
     const newUsthadData = {
@@ -908,7 +905,7 @@ exports.updateUsthadAdmin = async (req, res) => {
     if (req.file && req.file.path) {
       updates.photoUrl = req.file.path;
     } else if (updates.photoUrl && updates.photoUrl.startsWith('data:image')) {
-      updates.photoUrl = processBase64ImageSync(updates.photoUrl, id);
+      updates.photoUrl = await processBase64ImageToTelegram(updates.photoUrl, id);
     }
     Object.assign(usthad, updates);
     if (!isMemory && usthad.save) await usthad.save();
@@ -1717,18 +1714,18 @@ exports.uploadProfilePhoto = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid base64 string' });
     }
 
-    const ext = matches[1].split('/')[1];
+    const mimeType = matches[1] || 'image/jpeg';
+    const ext = mimeType.split('/')[1] || 'jpg';
     const buffer = Buffer.from(matches[2], 'base64');
     const fileName = userId + '_' + Date.now() + '.' + ext;
-    const uploadDir = path.join(__dirname, '../public/uploads');
-
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
+    let photoUrl;
+    try {
+      const fileId = await uploadToTelegram(buffer, fileName, mimeType);
+      photoUrl = '/api/media/tg/' + fileId;
+    } catch (tgErr) {
+      console.error('Direct photo Telegram upload fallback error:', tgErr.message);
+      photoUrl = base64Image;
     }
-
-    const filePath = path.join(uploadDir, fileName);
-    fs.writeFileSync(filePath, buffer);
-    const photoUrl = 'uploads/' + fileName;
 
     // Delete old photo and update user
     let user;
@@ -1826,18 +1823,18 @@ exports.uploadMyData = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid image format' });
     }
 
-    const ext = matches[1].split('/')[1] || 'jpg';
+    const mimeType = matches[1] || 'image/jpeg';
+    const ext = mimeType.split('/')[1] || 'jpg';
     const buffer = Buffer.from(matches[2], 'base64');
     const fileName = 'doc_' + userId + '_' + Date.now() + '.' + ext;
-    const uploadDir = path.join(__dirname, '../public/uploads/mydatas');
-
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
+    let docUrl;
+    try {
+      const fileId = await uploadToTelegram(buffer, fileName, mimeType);
+      docUrl = '/api/media/tg/' + fileId;
+    } catch (tgErr) {
+      console.error('MyData Telegram upload fallback error:', tgErr.message);
+      docUrl = base64Image;
     }
-
-    const physicalPath = path.join(uploadDir, fileName);
-    fs.writeFileSync(physicalPath, buffer);
-    const docUrl = 'uploads/mydatas/' + fileName;
 
     let user;
     if (role === 'usthad') {
