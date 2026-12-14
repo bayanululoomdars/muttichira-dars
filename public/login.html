@@ -6224,8 +6224,10 @@ function downloadIDCard() {
       const ctx = canvas.getContext('2d');
 
       function render() {
-        cx = Math.max(0, Math.min(cx, iw - cw));
-        cy = Math.max(0, Math.min(cy, ih - ch));
+        const maxMoveX = initW * (5 / 35); // ~5mm horizontal limit
+        const maxMoveY = initH * (5 / 45); // ~5mm vertical limit
+        cx = Math.max(0, Math.min(iw - cw, Math.max(initX - maxMoveX, Math.min(initX + maxMoveX, cx))));
+        cy = Math.max(0, Math.min(ih - ch, Math.max(initY - maxMoveY, Math.min(initY + maxMoveY, cy))));
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         ctx.fillStyle = '#ffffff';
@@ -6235,7 +6237,9 @@ function downloadIDCard() {
       render();
 
       function zoom(factor) {
-        const newW = Math.min(iw, Math.max(120, cw * factor));
+        const minW = initW * 0.86;
+        const maxW = Math.min(iw, initW * (40 / 35)); // ~5mm zoom-out limit
+        const newW = Math.min(maxW, Math.max(minW, cw * factor));
         const newH = newW / ratio;
         if (newH > ih) return;
         cx += (cw - newW) / 2;
